@@ -1,26 +1,17 @@
 {
-  "weekLabel": "Pilot week 2 (sample)",
-  "returnRate": 0.209,
-  "returnRateLastWeek": 0.214,
-  "roasAfterReturnsLastWeek": 2.41,
-  "returnsSaved": 47,
-  "returnsSavedLastWeek": 41,
   "drivers": [
     {
       "reason": "laptop_fit",
-      "returns": 101,
       "ticketId": "carousel16-1",
       "source": "16-inch carousel and Riya UGC"
     },
     {
       "reason": "smaller",
-      "returns": 93,
       "ticketId": "riya-2",
       "source": "Riya UGC"
     },
     {
       "reason": "colour",
-      "returns": 81,
       "ticketId": "ananya-1",
       "source": "Ananya and Sage Green reels"
     }

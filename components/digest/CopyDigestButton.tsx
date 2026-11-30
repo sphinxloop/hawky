@@ -33,7 +33,7 @@ export function CopyDigestButton({ text }: { text: string }) {
       {state === "failed" ? (
         <div className="mt-3">
           <p className="mb-1.5 text-sm text-muted-foreground">Your browser blocked copying. Select the text below and copy it.</p>
-          <Textarea readOnly value={text} rows={14} className="font-mono text-xs" aria-label="Digest text" onFocus={(e) => e.currentTarget.select()} />
+          <Textarea readOnly value={text} rows={14} className="font-mono text-sm" aria-label="Digest text" onFocus={(e) => e.currentTarget.select()} />
         </div>
       ) : null}
     </div>

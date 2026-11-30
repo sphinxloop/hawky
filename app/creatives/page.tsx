@@ -1,7 +1,7 @@
 import { CreativesExplorer } from "@/components/creatives/CreativesExplorer";
 import { InsightCallout } from "@/components/shared/InsightCallout";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { creativesWithMetrics, tickets } from "@/lib/data";
+import { creativesWithMetrics, overview, tickets } from "@/lib/data";
 import { pct, roas } from "@/lib/format";
 import { sortCreatives } from "@/lib/roas";
 import { REASON_LABEL, type Ticket } from "@/lib/types";
@@ -38,6 +38,9 @@ export default function CreativesPage() {
         )}
       </InsightCallout>
       <CreativesExplorer creatives={creativesWithMetrics} tickets={ticketsByCreative} />
+      <p className="mt-3 text-sm text-foreground">
+        First-time buyers return {pct(overview.customers.firstTime.rate, 0)}, repeat buyers {pct(overview.customers.repeat.rate, 0)}, and ads bring the first-timers.
+      </p>
     </div>
   );
 }

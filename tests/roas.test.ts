@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { recommendAction } from "@/lib/actions";
-import { catalogueReturnRate, creatives, creativesWithMetrics, digestData, overview, returnFlow, tickets } from "@/lib/data";
+import { bridge, creatives, creativesWithMetrics, digestData, flow, flowInputs, overview, tickets, weekly } from "@/lib/data";
 import { buildDigest, digestToText } from "@/lib/digest";
 import { laptopFit } from "@/lib/fit";
-import { IMPACT, NO_CHANGE, PILOT_DEFAULTS, projectImpact, STRONG_EXECUTION } from "@/lib/impact";
+import { computeFlow, cutFor, rtoOfCod } from "@/lib/flow";
 import { computeRoas, sortCreatives } from "@/lib/roas";
+import { REASONS } from "@/lib/types";
 
 const ids = (by: "reported" | "after") => sortCreatives(creativesWithMetrics, by).map((c) => c.id);
 const action = (id: string) => creativesWithMetrics.find((c) => c.id === id)!.metrics.action;
@@ -33,81 +34,64 @@ describe("ROAS after returns", () => {
 });
 
 describe("seed data", () => {
-  it("reconciles SKU and customer splits to the headline rate", () => {
-    const orders = overview.skus.reduce((s, x) => s + x.orders, 0);
-    const returned = overview.skus.reduce((s, x) => s + x.returned, 0);
-    expect(returned / orders).toBeCloseTo(overview.kpis.websiteReturnRate, 3);
+  it("reconciles first-time and repeat customers to the headline rate", () => {
     const { firstTime, repeat } = overview.customers;
-    expect(firstTime.rate * firstTime.orderShare + repeat.rate * repeat.orderShare).toBeCloseTo(0.216, 3);
+    expect(firstTime.rate * firstTime.orderShare + repeat.rate * repeat.orderShare).toBeCloseTo(flow.today.returnRate, 3);
   });
-  it("keeps creative orders inside their SKU totals", () => {
-    for (const [sku, test] of [
-      ["Commuter 28L Dusty Rose", "Dusty Rose"],
-      ["Commuter 28L Sage Green", "Sage Green"],
-      ["Commuter 28L Black", "Black"],
-    ]) {
-      const row = overview.skus.find((s) => s.sku === sku)!;
-      const cs = creatives.filter((c) => c.product === "Commuter 28L" && c.colour === test);
-      expect(cs.reduce((s, c) => s + c.orders, 0)).toBeLessThan(row.orders);
-      expect(cs.reduce((s, c) => s + c.returnedOrders, 0)).toBeLessThan(row.returned);
-    }
+  it("uses one return rate everywhere", () => {
+    expect(overview.channels.find((c) => c.channel === "Website")!.rate).toBeCloseTo(flow.today.returnRate, 4);
+    expect(overview.monthly.at(-1)!.rate).toBeCloseTo(flow.today.returnRate, 4);
+    expect(weekly.requests / weekly.orders).toBeCloseTo(flow.today.returnRate, 3);
   });
-  it("links every ticket and the shared weekly numbers", () => {
+  it("links every ticket", () => {
     for (const c of creatives) for (const t of c.ticketIds) expect(tickets.some((x) => x.id === t)).toBe(true);
-    expect(digestData.returnsSaved).toBe(returnFlow.stats.savedThisWeek);
-    expect(IMPACT.WEBSITE_RETURN_RATE).toBe(overview.kpis.websiteReturnRate);
   });
 });
 
-describe("impact", () => {
-  const run = (l: typeof NO_CHANGE) => projectImpact(l, creatives, overview.reasons, catalogueReturnRate);
-  it("changes nothing with no levers", () => {
-    const r = run(NO_CHANGE);
-    expect(r.websiteReturnRate).toBeCloseTo(0.216);
-    expect(r.margin.projected).toBeCloseTo(0.09);
-    expect(r.savings.total).toBeCloseTo(0);
-    expect(r.transitUnits).toBeCloseTo(300);
+describe("overview flow", () => {
+  it("matches the approved numbers today", () => {
+    const f = flow.today;
+    expect([f.orders, f.rto, f.delivered, f.returned, f.kept]).toEqual([10000, 613, 9387, 2160, 7227]);
+    expect(f.groups).toEqual({ fit: 1534, bracketing: 302, damagedOther: 324 });
+    expect((f.returnRate * 100).toFixed(1)).toBe("21.6");
+    expect((f.rtoRate * 100).toFixed(1)).toBe("6.1");
+    expect(rtoOfCod(f, overview.kpis.codShare)).toBeCloseTo(0.175, 3);
+    expect(Math.round((f.groups.fit / f.returned) * 100)).toBe(71);
   });
-  it("matches the approved scenarios", () => {
-    expect(run(PILOT_DEFAULTS).websiteReturnRate).toBeCloseTo(0.14, 3);
-    expect(run(PILOT_DEFAULTS).margin.projected).toBeCloseTo(0.119, 3);
-    expect(run(STRONG_EXECUTION).websiteReturnRate).toBeCloseTo(0.108, 3);
-    expect(run(STRONG_EXECUTION).margin.projected).toBeCloseTo(0.126, 3);
-    expect(run(STRONG_EXECUTION).websiteReturnRate).toBeLessThan(IMPACT.RETURN_TARGET);
+  it("matches the approved numbers for the target", () => {
+    const f = flow.target;
+    expect([f.orders, f.rto, f.delivered, f.returned, f.kept]).toEqual([10000, 420, 9580, 1186, 8394]);
+    expect(f.groups).toEqual({ fit: 711, bracketing: 151, damagedOther: 324 });
+    expect((f.returnRate * 100).toFixed(1)).toBe("11.9");
+    expect((f.rtoRate * 100).toFixed(1)).toBe("4.2");
+    expect(f.returnRate).toBeLessThan(overview.kpis.returnTarget);
   });
-  it("keeps RTO out of the customer return rate", () => {
-    const a = run({ ...PILOT_DEFAULTS, rtoRate: IMPACT.RTO_RATE_OF_COD });
-    const b = run({ ...PILOT_DEFAULTS, rtoRate: 0.12 });
-    expect(b.websiteReturnRate).toBe(a.websiteReturnRate);
-    expect(b.margin.returnsDelta).toBe(a.margin.returnsDelta);
-    expect(b.margin.projected).toBeGreaterThan(a.margin.projected);
-    expect(b.rtoOrdersDelta).toBeGreaterThan(0);
-  });
-  it("keeps exchanged bags in reverse transit", () => {
-    const r = run({ ...NO_CHANGE, saveRate: 0.2 });
-    const onlyRefundsAvoided = 300 * ((r.websiteReturnRate / 0.216));
-    expect(r.transitUnits).toBeGreaterThan(onlyRefundsAvoided);
-    expect(r.transitUnits).toBeLessThan(300);
-  });
-  it("never goes negative at full levers", () => {
-    const r = run({ claimGapClosure: 1, budgetShift: 0.5, saveRate: 0.4, myntraRate: 0.15, pdpSmallerCut: 0.4, rtoRate: 0.1 });
-    expect(r.websiteReturnRate).toBeGreaterThan(0.05);
-    expect(r.transitUnits).toBeGreaterThan(0);
-  });
-  it("keeps Myntra out of the website rate", () => {
-    expect(run({ ...NO_CHANGE, myntraRate: 0.2 }).websiteReturnRate).toBeCloseTo(0.216);
-  });
-  it("adds up to the margin target", () => {
-    for (const l of [PILOT_DEFAULTS, STRONG_EXECUTION]) {
-      const m = run(l).margin;
-      expect(m.today + m.returnsDelta + m.rtoDelta + m.gap).toBeCloseTo(m.target);
+  it("conserves orders and keeps RTO out of the return rate", () => {
+    for (const f of [flow.today, flow.target]) {
+      expect(f.rto + f.kept + f.returned).toBe(f.orders);
+      expect(f.groups.fit + f.groups.bracketing + f.groups.damagedOther).toBe(f.returned);
     }
+    expect(computeFlow({ ...flowInputs.today, rto: 0 }).returnRate).toBe(flow.today.returnRate);
+  });
+  it("cuts each reason as planned", () => {
+    expect(bridge.map((b) => b.reason)).toEqual([...REASONS]);
+    expect(bridge.map((b) => Math.round(cutFor(flow.today, flow.target, b.reason) * 100) + 0)).toEqual([-60, -50, -50, -50, 0, 0]);
+    for (const b of bridge) expect((b.fix ?? "").split(" ").length).toBeLessThanOrEqual(6);
+  });
+});
+
+describe("weekly numbers", () => {
+  it("drives the digest and the return flow", () => {
+    expect((weekly.returnRate * 100).toFixed(1)).toBe("19.0");
+    expect((weekly.returnRateLastWeek * 100).toFixed(1)).toBe("19.4");
+    expect(weekly.eligible).toBe(336);
+    expect(digestData.drivers.map((x) => weekly.requestsByReason[x.reason])).toEqual([103, 95, 83]);
   });
 });
 
 describe("digest and fit", () => {
   it("builds one digest for page and text", () => {
-    const d = buildDigest(digestData, creativesWithMetrics, tickets);
+    const d = buildDigest(digestData, weekly, creativesWithMetrics, tickets);
     const text = digestToText(d);
     expect(d.fix.name).toContain("Riya");
     expect(d.scale.name).toContain("Studio");

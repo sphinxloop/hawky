@@ -8,13 +8,12 @@ Live: https://hawky-returns-loop.vercel.app
 
 | Route | Group | Question it answers |
 |---|---|---|
-| / | Diagnose | What is the "30% returns" made of? |
+| / | Diagnose | Out of every 10,000 website orders, where do they go? |
 | /creatives | Diagnose | Which ads are profitable after returns? |
 | /digest | Diagnose | What does the Monday meeting need to know? |
 | /claim-check | Prevent | Will this ad cause returns? |
 | /return-flow | Save | Can we save this return before the pickup? Includes a product page fit helper. |
-| /impact | Plan | How do we get under 12% returns? |
-| /setup | Plan | What does a 2-week pilot need? |
+| /setup | Pilot | What does a 2-week pilot need? |
 
 ## Run it
 
@@ -69,9 +68,9 @@ Action rule (`lib/actions.ts`):
 
 - AOV is ₹2,499. Dimensions are 48 × 32 × 18 cm.
 - The monthly curve, reason mix and QC split are illustrative.
-- Impact model constants are in `lib/impact.ts` and listed on the Impact page.
-- RTO is calculated apart from customer returns.
-- At pilot defaults the model reaches 14.0% returns and 11.9% margin. At strong execution it reaches 10.8% returns and 12.6% margin. The 18% margin target needs levers outside the pilot.
+- Customer return rate is returned orders divided by all website orders. RTO is refused COD orders divided by all website orders and is never added to the return rate.
+- The target view (11.9% returns) is what the listed cuts add up to, not a forecast. The cuts are assumptions to validate in the pilot.
+- Digest and Return Flow share one week of sample data in data/weekly.json. Saved exchanges do not count as returns.
 - Product images are placeholder illustrations.
 
 ## Structure
@@ -79,5 +78,8 @@ Action rule (`lib/actions.ts`):
 - `app/`
 - `components/`
 - `data/` (JSON validated with zod in `lib/data.ts`)
+  - `data/overview-flow.json`
 - `lib/`
+  - `lib/flow.ts` (order flow maths)
+  - `lib/weekly.ts` (weekly numbers)
 - `tests/`

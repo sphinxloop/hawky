@@ -3,13 +3,13 @@ import { ReturnFlow } from "@/components/return-flow/ReturnFlow";
 import { SavedStats } from "@/components/return-flow/SavedStats";
 import { InsightCallout } from "@/components/shared/InsightCallout";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { commuter, creativesWithMetrics, overview, returnFlow } from "@/lib/data";
+import { commuter, creativesWithMetrics, overview, returnFlow, weekly } from "@/lib/data";
 import { pct } from "@/lib/format";
 
 const LAPTOP_SIZES = [13, 14, 15.6, 16];
 
 export default function ReturnFlowPage() {
-  const { order, customer, stats } = returnFlow;
+  const { order, customer } = returnFlow;
   const creative = creativesWithMetrics.find((c) => c.id === order.creativeId);
   if (!creative) throw new Error("Return flow order points at an unknown creative");
   const best = overview.channels.reduce((a, b) => (b.rate < a.rate ? b : a));
@@ -21,9 +21,12 @@ export default function ReturnFlowPage() {
         why={'"Didn\'t like the product" tells us nothing. Ask better, then help before booking a pickup.'}
       />
       <InsightCallout>
-        In this sample week, {stats.savedThisWeek} of {stats.eligibleThisWeek} eligible returns were saved ({pct(stats.savedThisWeek / stats.eligibleThisWeek, 0)}), and{" "}
-        {pct(stats.usableReasonNow, 0)} of returns now carry a usable reason, up from about {pct(stats.usableReasonBefore, 0)}.
+        In this sample week, {weekly.saved} of {weekly.eligible} eligible return requests were saved ({pct(weekly.saved / weekly.eligible, 0)}), and{" "}
+        {pct(weekly.usableReasonNow, 0)} of returns now carry a usable reason, up from about {pct(weekly.usableReasonBefore, 0)}.
       </InsightCallout>
+      <p className="-mt-3 mb-6 text-sm text-muted-foreground">
+        The return rate is returned orders out of all website orders. Saved exchanges are not counted as returns.
+      </p>
 
       <ReturnFlow
         customerName={customer.name}
@@ -36,10 +39,10 @@ export default function ReturnFlowPage() {
         bagWidthCm={commuter.dimensionsCm.w}
         aside={
           <SavedStats
-            saved={stats.savedThisWeek}
-            eligible={stats.eligibleThisWeek}
-            usableNow={stats.usableReasonNow}
-            usableBefore={stats.usableReasonBefore}
+            saved={weekly.saved}
+            eligible={weekly.eligible}
+            usableNow={weekly.usableReasonNow}
+            usableBefore={weekly.usableReasonBefore}
           />
         }
       />

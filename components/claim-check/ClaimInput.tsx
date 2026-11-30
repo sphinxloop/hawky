@@ -7,7 +7,7 @@ import { MAX_TEXT } from "@/lib/claim-check/schema";
 import { type ClaimExample, type SourceType } from "@/lib/types";
 
 const SOURCES: SourceType[] = ["meta_ad", "influencer_reel", "marketplace_listing"];
-const SHORT_LABEL: Record<SourceType, string> = { meta_ad: "Meta ad", influencer_reel: "Influencer reel", marketplace_listing: "Marketplace" };
+const SHORT_LABEL: Record<SourceType, string> = { meta_ad: "Meta ad", influencer_reel: "Reel", marketplace_listing: "Listing" };
 
 interface Props {
   text: string;
@@ -24,7 +24,7 @@ export function ClaimInput({ text, sourceType, examples, loading, onText, onSour
   const over = text.length > MAX_TEXT;
   const empty = text.trim().length === 0;
   return (
-    <section data-tour="claim-input" aria-label="Claim input" className="rounded-xl border border-border bg-card p-5 min-[1100px]:sticky min-[1100px]:top-14">
+    <section data-tour="claim-input" aria-label="Claim input" className="rounded-2xl border border-border/60 bg-card shadow-sm p-5 min-[1100px]:sticky min-[1100px]:top-14">
       <label htmlFor="claim-text" className="text-base font-semibold text-foreground">
         Ad copy, reel script or listing text
       </label>
@@ -36,7 +36,7 @@ export function ClaimInput({ text, sourceType, examples, loading, onText, onSour
         className="mt-3 min-h-40 resize-y text-sm"
         aria-invalid={over}
       />
-      <p className={`mt-1 text-right text-xs tabular-nums ${over ? "text-bad" : "text-muted-foreground"}`}>
+      <p className={`mt-1 text-right text-sm tabular-nums ${over ? "text-bad" : "text-muted-foreground"}`}>
         {text.length.toLocaleString("en-IN")} / {MAX_TEXT.toLocaleString("en-IN")}
       </p>
 
@@ -49,7 +49,7 @@ export function ClaimInput({ text, sourceType, examples, loading, onText, onSour
               type="button"
               aria-pressed={sourceType === s}
               onClick={() => onSource(s)}
-              className={`rounded-md px-1.5 py-1.5 text-xs font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring ${
+              className={`rounded-md px-1.5 py-1.5 text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring ${
                 sourceType === s ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-background"
               }`}
             >

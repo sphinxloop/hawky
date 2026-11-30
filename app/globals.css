@@ -11,6 +11,12 @@
   --color-warn-soft: var(--warn-soft);
   --color-bad: var(--bad);
   --color-bad-soft: var(--bad-soft);
+  --color-good-fill: var(--good-fill);
+  --color-warn-fill: var(--warn-fill);
+  --color-bad-fill: var(--bad-fill);
+  --color-saved: var(--saved);
+  --color-saved-fill: var(--saved-fill);
+  --color-saved-soft: var(--saved-soft);
   --color-mark: var(--mark);
   --color-mark-soft: var(--mark-soft);
   --color-background: var(--background);
@@ -57,49 +63,57 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: #f8fafc;
+  --foreground: #0b1f4b;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: #0b1f4b;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.511 0.215 276.9);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --popover-foreground: #0b1f4b;
+  --primary: #0b1f4b;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0b1f4b;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #f1f5f9;
+  --accent-foreground: #0b1f4b;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.585 0.2 277);
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #0b1f4b;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+  --radius: 0.7rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0b1f4b;
+  --sidebar-primary: #0b1f4b;
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  /* Meaning only. good = profitable / matches spec, warn = risky, bad = losing money / contradicts spec */
-  --good: #15803d;
-  --good-soft: #f0fdf4;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #0b1f4b;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #0b1f4b;
+  /* One meaning per colour. Text uses the darker shade, marks use *-fill.
+     good = kept, profitable, matches spec. bad = returns, and claims that cause them.
+     warn = RTO on Overview, Review or Risky elsewhere. saved = saved or target. */
+  --good: #047857;
+  --good-soft: #ecfdf5;
   --warn: #b45309;
   --warn-soft: #fffbeb;
-  --bad: #b91c1c;
-  --bad-soft: #fef2f2;
-  --grid: #e7e7e7;
-  --axis: #c2c2c2;
-  --mark: #525252;
-  --mark-soft: #a3a3a3;
+  --bad: #be123c;
+  --bad-soft: #fff1f2;
+  --good-fill: #10b981;
+  --warn-fill: #f59e0b;
+  --bad-fill: #f43f5e;
+  --saved: #4f46e5;
+  --saved-fill: #6366f1;
+  --saved-soft: #eef2ff;
+  --grid: #e2e8f0;
+  --axis: #94a3b8;
+  --mark: #475569;
+  --mark-soft: #94a3b8;
 }
 
 @layer base {

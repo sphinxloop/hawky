@@ -2,13 +2,17 @@ import { z } from "zod";
 import claimExamplesJson from "@/data/claim-examples.json";
 import creativesJson from "@/data/creatives.json";
 import digestJson from "@/data/digest.json";
+import overviewFlowJson from "@/data/overview-flow.json";
 import overviewJson from "@/data/overview.json";
 import productsJson from "@/data/products.json";
 import returnFlowJson from "@/data/return-flow.json";
 import setupJson from "@/data/setup.json";
 import ticketsJson from "@/data/tickets.json";
+import weeklyJson from "@/data/weekly.json";
+import { computeFlow } from "./flow";
 import { withMetrics } from "./roas";
 import { REASONS, type ClaimExample, type Creative, type Product, type Ticket } from "./types";
+import { computeWeekly } from "./weekly";
 
 const reason = z.enum(REASONS);
 const share = z.number().min(0).max(1);
@@ -53,10 +57,8 @@ const productSchema = z.object({
 
 const overviewSchema = z.object({
   kpis: z.object({
-    websiteReturnRate: share,
     returnTarget: share,
     codShare: share,
-    rtoRateOfCod: share,
     margin: share,
     marginTarget: share,
     gradeAShare: share,
@@ -66,8 +68,6 @@ const overviewSchema = z.object({
   monthly: z.array(z.object({ id: z.string(), month: z.string(), priorYear: z.boolean(), rate: share })),
   events: z.array(z.object({ monthId: z.string(), label: z.string(), short: z.string() })),
   channels: z.array(z.object({ channel: z.string(), rate: share, note: z.string() })),
-  reasons: reasonMix,
-  skus: z.array(z.object({ sku: z.string(), orders: z.number(), returned: z.number() })),
   customers: z.object({
     firstTime: z.object({ rate: share, orderShare: share }),
     repeat: z.object({ rate: share, orderShare: share }),
@@ -85,18 +85,11 @@ const returnFlowSchema = z.object({
     discountCode: z.string(),
     items: z.array(z.object({ id: z.string(), name: z.string(), colour: z.string(), hex: z.string(), price: z.number() })),
   }),
-  stats: z.object({ savedThisWeek: z.number(), eligibleThisWeek: z.number(), usableReasonNow: share, usableReasonBefore: share }),
 });
 export type ReturnFlowData = z.infer<typeof returnFlowSchema>;
 
 const digestSchema = z.object({
-  weekLabel: z.string(),
-  returnRate: share,
-  returnRateLastWeek: share,
-  roasAfterReturnsLastWeek: z.number(),
-  returnsSaved: z.number(),
-  returnsSavedLastWeek: z.number(),
-  drivers: z.array(z.object({ reason, returns: z.number(), ticketId: z.string(), source: z.string() })),
+  drivers: z.array(z.object({ reason, ticketId: z.string(), source: z.string() })),
   alerts: z.array(z.object({ level: z.enum(["bad", "warn"]), title: z.string(), detail: z.string() })),
   owners: z.array(z.object({ name: z.string(), role: z.string(), line: z.string() })),
 });
@@ -109,6 +102,30 @@ const setupSchema = z.object({
   team: z.array(z.object({ name: z.string(), role: z.string() })),
 });
 export type SetupData = z.infer<typeof setupSchema>;
+
+const count = z.number().int().min(0);
+const flowInput = z.object({
+  orders: z.number().int().positive(),
+  rto: count,
+  returns: z.object({ laptop_fit: count, smaller: count, colour: count, bracketing: count, damaged: count, other: count }),
+});
+const flowSchema = z.object({
+  today: flowInput,
+  target: flowInput,
+  bridge: z.array(z.object({ reason, label: z.string(), fix: z.string().nullable(), href: z.string().nullable() })),
+});
+export type BridgeRow = z.infer<typeof flowSchema>["bridge"][number];
+
+const weeklySchema = z.object({
+  weekLabel: z.string(),
+  orders: z.number().int().positive(),
+  requests: count,
+  saved: count,
+  savedLastWeek: count,
+  roasAfterReturnsLastWeek: z.number(),
+  usableReasonNow: share,
+  usableReasonBefore: share,
+});
 
 const exampleSchema = z.object({ id: z.string(), label: z.string(), sourceType, text: z.string() });
 
@@ -123,9 +140,8 @@ export const digestData: DigestData = digestSchema.parse(digestJson);
 export const setup: SetupData = setupSchema.parse(setupJson);
 export const claimExamples: ClaimExample[] = z.array(exampleSchema).parse(claimExamplesJson);
 
-/** RTO as a share of website orders. Always shown apart from customer returns. */
-export const rtoShareOfWebsiteOrders = overview.kpis.codShare * overview.kpis.rtoRateOfCod;
-
-const catalogue = creativesWithMetrics.find((c) => c.id === "studio");
-if (!catalogue) throw new Error("Seed data is missing the catalogue ad");
-export const catalogueReturnRate = catalogue.metrics.returnRate;
+const flowData = flowSchema.parse(overviewFlowJson);
+export const flowInputs = { today: flowData.today, target: flowData.target };
+export const flow = { today: computeFlow(flowData.today), target: computeFlow(flowData.target) };
+export const bridge: BridgeRow[] = flowData.bridge;
+export const weekly = computeWeekly(weeklySchema.parse(weeklyJson), flow.today);

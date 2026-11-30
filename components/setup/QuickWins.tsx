@@ -28,7 +28,7 @@ export function QuickWins({ wins }: { wins: Win[] }) {
           {done.size} of {wins.length} done
         </p>
         <div className="h-2 w-40 rounded-r-[4px] bg-muted" aria-hidden="true">
-          <div className="h-2 rounded-r-[4px] bg-good" style={{ width: `${(done.size / wins.length) * 100}%` }} />
+          <div className="h-2 rounded-r-[4px] bg-good-fill" style={{ width: `${(done.size / wins.length) * 100}%` }} />
         </div>
       </div>
       <ul className="mt-3 divide-y divide-border">
@@ -42,7 +42,7 @@ export function QuickWins({ wins }: { wins: Win[] }) {
                   {w.text}
                 </p>
                 <p className="mt-0.5 text-muted-foreground">{w.why}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">Owner: {w.owner}</p>
+                <p className="mt-0.5 text-sm text-muted-foreground">Owner: {w.owner}</p>
               </div>
             </li>
           );

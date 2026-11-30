@@ -173,7 +173,7 @@ export function ReturnFlow({ customerName, order, creativeName, confidence, colo
                   Tell us in a few words
                 </label>
                 <Textarea id="other-reason" value={s.otherText} onChange={(e) => dispatch({ type: "other_text", text: e.target.value })} className="mt-1 min-h-16" maxLength={200} />
-                {s.otherText.trim().length < OTHER_MIN_CHARS ? <p className="mt-1 text-xs text-muted-foreground">At least {OTHER_MIN_CHARS} characters.</p> : null}
+                {s.otherText.trim().length < OTHER_MIN_CHARS ? <p className="mt-1 text-sm text-muted-foreground">At least {OTHER_MIN_CHARS} characters.</p> : null}
               </div>
             ) : null}
           </Screen>
@@ -284,7 +284,7 @@ export function ReturnFlow({ customerName, order, creativeName, confidence, colo
                 <p className="mt-2 text-sm font-medium text-foreground">
                   {first.colour}: {truth.trueDescription}
                 </p>
-                <p className="text-xs text-muted-foreground">Daylight, no filter</p>
+                <p className="text-sm text-muted-foreground">Daylight, no filter</p>
               </div>
             ) : null}
             {otherColours.length > 0 ? <p className="text-sm text-muted-foreground">Prefer another colour? We can swap it.</p> : null}
@@ -376,7 +376,7 @@ export function ReturnFlow({ customerName, order, creativeName, confidence, colo
               </span>
               <div className="mt-4"><Heading>{OUTCOME_LABEL[s.outcome]}</Heading></div>
               <p className="mt-1 text-sm text-muted-foreground">{s.detail}</p>
-              <p className="mt-3 text-xs text-muted-foreground">
+              <p className="mt-3 text-sm text-muted-foreground">
                 Order {order.id}. Reason saved: {reasonText}.
               </p>
             </div>

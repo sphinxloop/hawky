@@ -6,10 +6,10 @@ export function LaptopVideoPlaceholder({ laptopIn }: { laptopIn: number }) {
       <svg viewBox="0 0 320 180" role="img" aria-label={`Placeholder video: a ${laptopIn} inch laptop slides into the rear padded compartment`} className="w-full rounded-lg bg-muted">
         <rect x="104" y="24" width="112" height="132" rx="14" className="fill-card stroke-mark" strokeWidth="2" />
         <rect x="116" y="40" width="88" height="96" rx="8" className="fill-muted stroke-mark-soft" strokeDasharray="4 3" />
-        <text x="160" y="92" textAnchor="middle" className="fill-muted-foreground" fontSize="10">
+        <text x="160" y="92" textAnchor="middle" className="fill-muted-foreground" fontSize="14">
           Rear padded
         </text>
-        <text x="160" y="105" textAnchor="middle" className="fill-muted-foreground" fontSize="10">
+        <text x="160" y="105" textAnchor="middle" className="fill-muted-foreground" fontSize="14">
           compartment
         </text>
         <rect x="42" y="64" width="70" height="46" rx="4" className="fill-card stroke-mark" strokeWidth="2" />
@@ -17,7 +17,7 @@ export function LaptopVideoPlaceholder({ laptopIn }: { laptopIn: number }) {
         <circle cx="270" cy="90" r="22" className="fill-primary" />
         <path d="M264 80l16 10-16 10z" className="fill-primary-foreground" />
       </svg>
-      <figcaption className="mt-1 text-xs text-muted-foreground">Placeholder video. The real clip shows the laptop going in.</figcaption>
+      <figcaption className="mt-1 text-sm text-muted-foreground">Placeholder video. The real clip shows the laptop going in.</figcaption>
     </figure>
   );
 }
@@ -47,7 +47,7 @@ export function PersonWithBag({
   const bagBottom = bagTop - bagHeightCm;
   const tick = [0, 50, 100, 150];
   return (
-    <svg viewBox="0 0 270 300" role="img" aria-label={label} className={`mx-auto rounded-lg bg-muted ${className}`}>
+    <svg viewBox="0 0 310 300" role="img" aria-label={label} className={`mx-auto rounded-lg bg-muted ${className}`}>
       <g className="fill-mark-soft">
         {/* legs */}
         <rect x={cx - w(15)} y={y(92)} width={w(13)} height={w(92)} rx={w(5)} />
@@ -69,21 +69,21 @@ export function PersonWithBag({
       {tick.map((t) => (
         <g key={t}>
           <line x1="166" y1={y(t)} x2="174" y2={y(t)} className="stroke-mark-soft" />
-          <text x="178" y={y(t) + 3} className="fill-muted-foreground" fontSize="9">
+          <text x="178" y={y(t) + 3} className="fill-muted-foreground" fontSize="14">
             {t} cm
           </text>
         </g>
       ))}
       {/* bag bracket */}
       <line x1="226" y1={y(bagTop)} x2="226" y2={y(bagBottom)} className="stroke-foreground" strokeWidth="2" />
-      <text x="232" y={y((bagTop + bagBottom) / 2) - 2} className="fill-foreground" fontSize="10" fontWeight="600">
+      <text x="232" y={y((bagTop + bagBottom) / 2) - 2} className="fill-foreground" fontSize="14" fontWeight="600">
         Bag
       </text>
-      <text x="232" y={y((bagTop + bagBottom) / 2) + 10} className="fill-foreground" fontSize="10" fontWeight="600">
+      <text x="232" y={y((bagTop + bagBottom) / 2) + 10} className="fill-foreground" fontSize="14" fontWeight="600">
         {bagHeightCm} cm
       </text>
       <line x1="40" y1={base} x2="165" y2={base} className="stroke-border" />
-      <text x="135" y="284" textAnchor="middle" className="fill-muted-foreground" fontSize="10">
+      <text x="135" y="284" textAnchor="middle" className="fill-muted-foreground" fontSize="14">
         Person {personCm} cm. Bag {bagHeightCm} x {bagWidthCm} cm.
       </text>
     </svg>

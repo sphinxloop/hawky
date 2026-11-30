@@ -31,7 +31,7 @@ export function FitHelper({ productName, maxLaptopIn, heightCm, widthCm, sizes, 
   const [size, setSize] = useState<number>(sizes.includes(15.6) ? 15.6 : sizes[0]);
   const v = VERDICT[laptopFit(size, maxLaptopIn)];
   return (
-    <section aria-labelledby="fit-title" className="mt-10">
+    <section id="fit-helper" aria-labelledby="fit-title" className="mt-10 scroll-mt-20">
       <p className="text-sm font-medium text-muted-foreground">Prevent returns before purchase.</p>
       <h2 id="fit-title" className="mt-1 text-lg font-semibold text-foreground">
         A product page that answers fit questions
@@ -40,12 +40,12 @@ export function FitHelper({ productName, maxLaptopIn, heightCm, widthCm, sizes, 
         {bestChannel.name} has the lowest returns at {(bestChannel.rate * 100).toFixed(1)}%. {bestChannel.note}. This mock page copies that.
       </p>
 
-      <div className="mt-4 rounded-xl border border-border bg-card p-5">
-        <p className="mb-4 text-xs text-muted-foreground">Mock product page. Illustrations and reviews are samples, not real media.</p>
+      <div className="mt-4 rounded-2xl border border-border/60 bg-card shadow-sm p-5">
+        <p className="mb-4 text-sm text-muted-foreground">Mock product page. Illustrations and reviews are samples, not real media.</p>
         <div className="grid gap-6 md:grid-cols-2">
           <div>
             <PersonWithBag bagHeightCm={heightCm} bagWidthCm={widthCm} hex={hex} className="h-[300px] w-auto" label={`Placeholder size image: a 165 cm person wearing the ${productName}, drawn to scale`} />
-            <p className="mt-1 text-xs text-muted-foreground">Placeholder size image with a person.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Placeholder size image with a person.</p>
           </div>
           <div>
             <h3 className="text-base font-semibold text-foreground">{productName}</h3>
@@ -81,13 +81,13 @@ export function FitHelper({ productName, maxLaptopIn, heightCm, widthCm, sizes, 
 
         <div className="mt-6 border-t border-border pt-4">
           <p className="text-sm font-medium text-foreground">Reviews with photos</p>
-          <p className="text-xs text-muted-foreground">Sample reviews, illustrative.</p>
+          <p className="text-sm text-muted-foreground">Sample reviews, illustrative.</p>
           <ul className="mt-3 grid gap-3 sm:grid-cols-3">
             {REVIEWS.map((r, i) => (
               <li key={r.who} className="rounded-lg border border-border p-3">
                 <ReviewPhoto hex={r.hex} seed={i} />
                 <p className="mt-2 text-sm text-foreground">{r.text}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{r.who}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{r.who}</p>
               </li>
             ))}
           </ul>

@@ -7,6 +7,14 @@ import { placeCard, SPOT_PAD, type Rect } from "./placement";
 import { buildSteps, type TourStats } from "./steps";
 
 const FIND_TIMEOUT_MS = 6000;
+
+/** Path plus search, with the default overview view dropped so "/" and "/?view=today" are the same place. */
+function normalizeUrl(url: string) {
+  const u = new URL(url, "http://local");
+  if (u.searchParams.get("view") === "today") u.searchParams.delete("view");
+  const q = u.searchParams.toString();
+  return u.pathname + (q ? `?${q}` : "");
+}
 const TOP_OFFSET = 72;
 
 type View = { step: number; rect: Rect | null; vw: number; vh: number };
@@ -60,8 +68,8 @@ export function TourProvider({ stats }: { stats: TourStats }) {
   // Navigate to the page the step lives on.
   useEffect(() => {
     if (!open) return;
-    const here = window.location.pathname + window.location.search;
-    if (here !== current.url) router.push(current.url);
+    const here = normalizeUrl(window.location.pathname + window.location.search);
+    if (here !== normalizeUrl(current.url)) router.push(current.url);
   }, [open, current.url, router]);
 
   // Wait for the target, scroll to it, then keep its rectangle fresh.
@@ -183,7 +191,8 @@ export function TourProvider({ stats }: { stats: TourStats }) {
     cardStyle =
       placement.kind === "pos"
         ? { left: placement.left, top: placement.top, width: cardWidth }
-        : { left: 12, bottom: 12, width: vw - 24 };
+        : // Same width as undocked: a wider card is shorter, would then "fit", and the two states would alternate.
+          { left: Math.max(12, Math.min(rect.left, vw - cardWidth - 12)), bottom: 12, width: cardWidth };
   }
 
   const onCardKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -226,10 +235,10 @@ export function TourProvider({ stats }: { stats: TourStats }) {
           aria-label={`Guided tour, step ${step + 1} of ${steps.length}: ${current.title}`}
           tabIndex={-1}
           onKeyDown={onCardKey}
-          className="pointer-events-auto fixed rounded-xl border border-border bg-card p-4 text-card-foreground shadow-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="pointer-events-auto fixed rounded-2xl border border-border/60 bg-card shadow-sm p-4 text-card-foreground shadow-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
           style={cardStyle}
         >
-          <p className="text-xs font-medium text-muted-foreground">
+          <p className="text-sm font-medium text-muted-foreground">
             Step {step + 1} of {steps.length}
           </p>
           <h2 className="mt-1 text-base font-semibold tracking-tight">{current.title}</h2>

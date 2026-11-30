@@ -33,7 +33,7 @@ function ChartTooltip({ active, payload }: { active?: boolean; payload?: { paylo
   if (!active || !payload?.length) return null;
   const r = payload[0].payload;
   return (
-    <div className="rounded-md border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-md">
+    <div className="rounded-xl bg-popover px-3 py-2 text-sm text-popover-foreground shadow-lg">
       <p className="font-medium">
         {r.month} ({r.priorYear ? "prior year" : "this year"})
       </p>
@@ -54,28 +54,28 @@ export function ReturnRateChart({ monthly, events, target }: { monthly: MonthPoi
 
   return (
     <div>
-      <div className="mb-2 flex flex-wrap gap-4 text-xs text-muted-foreground">
+      <div className="mb-3 flex flex-wrap gap-5 text-sm text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-0.5 w-4 bg-mark-soft" aria-hidden="true" />
+          <span className="h-1 w-5 rounded-full bg-mark-soft" aria-hidden="true" />
           Prior year
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-0.5 w-4 bg-mark" aria-hidden="true" />
+          <span className="h-1 w-5 rounded-full bg-bad-fill" aria-hidden="true" />
           This year
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-4 border-t border-dashed border-foreground" aria-hidden="true" />
+          <span className="w-5 border-t-2 border-dashed border-saved-fill" aria-hidden="true" />
           Target, under {pct(target, 0)}
         </span>
       </div>
-      <div role="img" aria-label={`Line chart of the monthly website customer return rate with ${NUMBER_WORDS[events.length] ?? events.length} numbered events`} className="h-72 w-full">
+      <div role="img" aria-label={`Line chart of the monthly website customer return rate with ${NUMBER_WORDS[events.length] ?? events.length} numbered events`} className="h-80 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={rows} margin={{ top: 52, right: 16, bottom: 4, left: 0 }}>
+          <LineChart data={rows} margin={{ top: 68, right: 16, bottom: 4, left: 0 }}>
             <CartesianGrid stroke="var(--grid)" vertical={false} />
             <XAxis
               dataKey="id"
               tickFormatter={monthOf}
-              tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
+              tick={{ fill: "var(--muted-foreground)", fontSize: 14 }}
               stroke="var(--axis)"
               tickLine={false}
             />
@@ -83,14 +83,14 @@ export function ReturnRateChart({ monthly, events, target }: { monthly: MonthPoi
               domain={[0, 0.25]}
               ticks={[0, 0.05, 0.1, 0.15, 0.2, 0.25]}
               tickFormatter={(v: number) => pct(v, 0)}
-              tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
+              tick={{ fill: "var(--muted-foreground)", fontSize: 14 }}
               stroke="var(--axis)"
               tickLine={false}
               axisLine={false}
-              width={40}
+              width={48}
             />
             <Tooltip content={<ChartTooltip />} cursor={{ stroke: "var(--axis)" }} isAnimationActive={false} />
-            <ReferenceLine y={target} stroke="var(--foreground)" strokeDasharray="4 4" strokeOpacity={0.6} />
+            <ReferenceLine y={target} stroke="var(--saved-fill)" strokeWidth={2} strokeDasharray="6 4" />
             {events.map((e, i) => (
               <ReferenceLine
                 key={e.monthId}
@@ -99,9 +99,9 @@ export function ReturnRateChart({ monthly, events, target }: { monthly: MonthPoi
                 label={(p: { viewBox?: { x?: number; y?: number } }) => (
                   <text
                     x={(p.viewBox?.x ?? 0) + 3}
-                    y={(p.viewBox?.y ?? 0) - 6 - (ROW[e.monthId] ?? i % 3) * 15}
+                    y={(p.viewBox?.y ?? 0) - 6 - (ROW[e.monthId] ?? i % 3) * 18}
                     fill="var(--foreground)"
-                    fontSize={12}
+                    fontSize={14}
                     fontWeight={600}
                   >
                     {i + 1} {SHORT[e.monthId] ?? e.short}
@@ -125,13 +125,13 @@ export function ReturnRateChart({ monthly, events, target }: { monthly: MonthPoi
             />
             <Line
               dataKey="current"
-              stroke="var(--mark)"
-              strokeWidth={2}
+              stroke="var(--bad-fill)"
+              strokeWidth={3}
               dot={(p: { cx?: number; cy?: number; value?: number | null; index?: number }) =>
                 p.index === lastPriorIdx || !Number.isFinite(p.value) || !Number.isFinite(p.cy) ? (
                   <g key={`d${p.index}`} />
                 ) : (
-                  <circle key={`d${p.index}`} cx={p.cx} cy={p.cy} r={3} fill="var(--mark)" />
+                  <circle key={`d${p.index}`} cx={p.cx} cy={p.cy} r={3} fill="var(--bad-fill)" />
                 )
               } connectNulls={false} isAnimationActive={false} />
           </LineChart>

@@ -30,7 +30,7 @@ export function KpiCard({
       <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
         <span>{term ? <Term term={term}>{label}</Term> : label}</span>
         {t ? (
-          <span className={`inline-flex items-center gap-1 text-xs font-medium ${TONE_TEXT[tone]}`}>
+          <span className={`inline-flex items-center gap-1 text-sm font-medium ${TONE_TEXT[tone]}`}>
             <t.Icon className="size-3.5" aria-hidden="true" />
             {t.word}
           </span>

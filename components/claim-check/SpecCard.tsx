@@ -11,8 +11,8 @@ export function SpecCard({ product }: { product: Product }) {
     ["Dimensions", `${h} x ${w} x ${d} cm (H x W x D)`],
   ];
   return (
-    <section aria-label={`${product.name} spec`} className="rounded-xl border border-border bg-card p-5">
-      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Source of truth</p>
+    <section aria-label={`${product.name} spec`} className="rounded-2xl border border-border/60 bg-card shadow-sm p-5">
+      <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">Source of truth</p>
       <h2 className="mt-1 text-base font-semibold text-foreground">{product.name}</h2>
       <dl className="mt-4 divide-y divide-border text-sm">
         {rows.map(([k, v]) => (

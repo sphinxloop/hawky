@@ -1,6 +1,6 @@
 "use client";
 
-import { Compass, FileText, Layers, LayoutDashboard, Mail, RotateCcw, ShieldCheck, Smartphone, Target } from "lucide-react";
+import { Compass, FileText, Layers, LayoutDashboard, Mail, RotateCcw, ShieldCheck, Smartphone } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
@@ -17,9 +17,8 @@ const GROUPS: { label: string; items: { href: string; label: string; Icon: Lucid
   { label: "Prevent", items: [{ href: "/claim-check", label: "Claim Checker", Icon: ShieldCheck }] },
   { label: "Save", items: [{ href: "/return-flow", label: "Return Flow", Icon: Smartphone }] },
   {
-    label: "Plan",
+    label: "Pilot",
     items: [
-      { href: "/impact", label: "Impact", Icon: Target },
       { href: "/setup", label: "Setup", Icon: FileText },
     ],
   },
@@ -52,7 +51,7 @@ export function Sidebar() {
       >
         {GROUPS.map((g) => (
           <div key={g.label} className="flex items-center gap-1 md:block">
-            <p className="hidden px-2 pb-1 text-xs font-medium text-muted-foreground md:block">{g.label}</p>
+            <p className="hidden px-2 pb-1 text-sm font-medium text-muted-foreground md:block">{g.label}</p>
             <ul className="flex gap-1 md:flex-col">
               {g.items.map(({ href, label, Icon }) => {
                 const active = isActive(href);

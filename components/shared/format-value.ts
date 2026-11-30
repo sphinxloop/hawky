@@ -25,8 +25,8 @@ export const TONE_TEXT: Record<Tone, string> = {
   neutral: "text-foreground",
 };
 export const TONE_BAR: Record<Tone, string> = {
-  good: "bg-good",
-  warn: "bg-warn",
-  bad: "bg-bad",
+  good: "bg-good-fill",
+  warn: "bg-warn-fill",
+  bad: "bg-bad-fill",
   neutral: "bg-mark",
 };

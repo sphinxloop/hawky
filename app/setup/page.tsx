@@ -39,7 +39,7 @@ export default function SetupPage() {
         {setup.pilotData.length} exports and {setup.quickWins.length} quick wins get the pilot started.
       </InsightCallout>
 
-      <section className="mb-6 rounded-xl border border-border bg-card p-5" aria-label="How the data joins">
+      <section className="mb-6 rounded-2xl border border-border/60 bg-card shadow-sm p-5" aria-label="How the data joins">
         <h2 className="text-base font-semibold text-foreground">From an ad to a return, system by system</h2>
         <p className="mt-1 text-sm text-muted-foreground">Each card shows the key that joins it to the next system.</p>
 
@@ -48,11 +48,11 @@ export default function SetupPage() {
             <Fragment key={c.id}>
               <div className="flex flex-col rounded-lg border border-border bg-card p-3">
                 <p className="text-sm font-semibold text-foreground">{c.system}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{c.detail}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{c.detail}</p>
                 {c.joinToNext && i < steps.length - 1 ? (
                   <div className="mt-auto pt-3">
-                    <p className="text-xs text-muted-foreground">Joins the next on</p>
-                    <span className="mt-1 inline-block rounded-md border border-border bg-muted/50 px-2 py-0.5 text-xs font-medium text-foreground">{c.joinToNext}</span>
+                    <p className="text-sm text-muted-foreground">Joins the next on</p>
+                    <span className="mt-1 inline-block rounded-md border border-border bg-muted/50 px-2 py-0.5 text-sm font-medium text-foreground">{c.joinToNext}</span>
                   </div>
                 ) : null}
               </div>
@@ -70,7 +70,7 @@ export default function SetupPage() {
       </section>
 
       <div className="mb-6 grid gap-6 lg:grid-cols-[3fr_2fr]">
-        <section className="rounded-xl border border-border bg-card p-5" aria-label="Pilot data">
+        <section className="rounded-2xl border border-border/60 bg-card shadow-sm p-5" aria-label="Pilot data">
           <h2 className="text-base font-semibold text-foreground">Minimum data for a 2-week pilot</h2>
           <div className="mt-3">
             <Table>
@@ -94,7 +94,7 @@ export default function SetupPage() {
           </div>
         </section>
 
-        <section className="rounded-xl border border-border bg-card p-5" aria-label="Quick wins">
+        <section className="rounded-2xl border border-border/60 bg-card shadow-sm p-5" aria-label="Quick wins">
           <h2 className="text-base font-semibold text-foreground">Quick wins this week</h2>
           <div className="mt-3">
             <QuickWins wins={setup.quickWins} />

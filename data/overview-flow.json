@@ -1,0 +1,64 @@
+{
+  "today": {
+    "orders": 10000,
+    "rto": 613,
+    "returns": {
+      "laptop_fit": 562,
+      "smaller": 518,
+      "colour": 454,
+      "bracketing": 302,
+      "damaged": 130,
+      "other": 194
+    }
+  },
+  "target": {
+    "orders": 10000,
+    "rto": 420,
+    "returns": {
+      "laptop_fit": 225,
+      "smaller": 259,
+      "colour": 227,
+      "bracketing": 151,
+      "damaged": 130,
+      "other": 194
+    }
+  },
+  "bridge": [
+    {
+      "reason": "laptop_fit",
+      "label": "Laptop doesn't fit",
+      "fix": "Fix '16-inch' copy + fit checker",
+      "href": "/claim-check?example=carousel16&run=1"
+    },
+    {
+      "reason": "smaller",
+      "label": "Smaller than expected",
+      "fix": "Size-with-person visuals",
+      "href": "/return-flow#fit-helper"
+    },
+    {
+      "reason": "colour",
+      "label": "Colour looks different",
+      "fix": "True-colour end frames",
+      "href": "/claim-check?example=ananya&run=1"
+    },
+    {
+      "reason": "bracketing",
+      "label": "Ordered 2, kept 1",
+      "fix": "Keep-one exchange in returns",
+      "href": "/return-flow"
+    },
+    {
+      "reason": "damaged",
+      "label": "Damaged",
+      "fix": null,
+      "href": null
+    },
+    {
+      "reason": "other",
+      "label": "Other",
+      "fix": null,
+      "href": null
+    }
+  ]
+}

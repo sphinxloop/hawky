@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Check, CheckCircle2, Copy, Loader2, SearchX, XCircle, type LucideIcon } from "lucide-react";
+import { AlertTriangle, Check, CheckCircle2, Copy, Loader2, SearchX, ShieldCheck, XCircle, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,9 +19,9 @@ const VERDICT_STYLE: Record<Verdict, { Icon: LucideIcon; badge: string }> = {
 };
 
 const BAND_STYLE: Record<RiskBand, { text: string; bar: string; line: string }> = {
-  Low: { text: "text-good", bar: "bg-good", line: "Few claims set a wrong expectation." },
-  Medium: { text: "text-warn", bar: "bg-warn", line: "Some claims could set a wrong expectation." },
-  High: { text: "text-bad", bar: "bg-bad", line: "This copy is likely to cause returns." },
+  Low: { text: "text-good", bar: "bg-good-fill", line: "Few claims set a wrong expectation." },
+  Medium: { text: "text-warn", bar: "bg-warn-fill", line: "Some claims could set a wrong expectation." },
+  High: { text: "text-bad", bar: "bg-bad-fill", line: "This copy is likely to cause returns." },
 };
 
 function CopyButton({ text }: { text: string }) {
@@ -53,13 +53,13 @@ function ClaimCard({ claim }: { claim: Claim }) {
           <s.Icon aria-hidden="true" />
           {VERDICT_LABEL[claim.verdict]}
         </Badge>
-        <span className="text-xs text-muted-foreground">Spec field: {SPEC_FIELD_LABEL[claim.specField]}</span>
+        <span className="text-sm text-muted-foreground">Spec field: {SPEC_FIELD_LABEL[claim.specField]}</span>
       </div>
       <p className="mt-2 text-sm text-foreground">{claim.reason}</p>
       {claim.rewrite ? (
         <div className="mt-2 rounded-md bg-muted p-2.5">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-medium text-muted-foreground">Suggested rewrite</p>
+            <p className="text-sm font-medium text-muted-foreground">Suggested rewrite</p>
             <CopyButton text={claim.rewrite} />
           </div>
           <p className="mt-1 text-sm text-foreground">{claim.rewrite}</p>
@@ -71,7 +71,7 @@ function ClaimCard({ claim }: { claim: Claim }) {
 
 export function ClaimResults({ state }: { state: CheckState }) {
   return (
-    <section aria-label="Claim check results" aria-live="polite" className="rounded-xl border border-border bg-card p-5">
+    <section aria-label="Claim check results" aria-live="polite" className="rounded-2xl border border-border/60 bg-card shadow-sm p-5">
       <Body state={state} />
     </section>
   );
@@ -127,7 +127,10 @@ function Body({ state }: { state: CheckState }) {
             <span className="text-base font-medium text-muted-foreground"> / 100</span>
           </p>
         </div>
-        <Badge variant="outline">{result.engine === "llm" ? "Gemini + rules" : "Rule engine"}</Badge>
+        <Badge variant="outline" className="h-auto max-w-[60%] shrink whitespace-normal py-1 leading-tight text-left text-muted-foreground">
+          <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
+          {result.engine === "llm" ? "Checked by Gemini + product rules" : "Checked by product rules"}
+        </Badge>
       </div>
       <div
         role="meter"

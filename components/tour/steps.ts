@@ -2,12 +2,14 @@ import { pct } from "@/lib/format";
 import type { Side } from "./placement";
 
 export type TourStats = {
-  /** Website customer return rate, 0-1. */
+  /** Website customer return rate today, 0-1. */
   returnRate: number;
-  /** RTO as a share of website orders, 0-1. */
+  /** RTO as a share of website orders today, 0-1. */
   rto: number;
-  /** Share of returns graded A (unused), 0-1. */
-  gradeA: number;
+  /** Customer return rate in the target view, 0-1. */
+  targetRate: number;
+  /** The returns target line, 0-1. */
+  targetLine: number;
 };
 
 export type TourStep = {
@@ -24,18 +26,19 @@ export type TourStep = {
 export function buildSteps(stats: TourStats): TourStep[] {
   return [
     {
-      title: "The 30% is two different problems",
+      title: "Two different problems",
       body: `Customer returns are ${pct(stats.returnRate)} of website orders. Refused cash-on-delivery parcels (RTO) are another ${pct(stats.rto)}. They need different fixes, so we keep them apart.`,
       url: "/",
       path: "/",
-      target: "overview-split",
+      target: "overview-sankey",
+      prefer: ["bottom"],
     },
     {
-      title: `It's not quality: ${pct(stats.gradeA, 0)} of returns are unused`,
-      body: `${pct(stats.gradeA, 0)} of returned items come back graded A, as good as new. That points to what ads and pages promise, not to how the bag is made.`,
-      url: "/",
+      title: "Here's the target",
+      body: `Cutting fit, size, colour and ordered-two returns by half or more brings returns to ${pct(stats.targetRate)}, under the ${pct(stats.targetLine, 0)} target. This is an assumption the pilot will validate, not a forecast.`,
+      url: "/?view=target",
       path: "/",
-      target: "overview-qc",
+      target: "overview-toggle",
     },
     {
       title: "Your best ads cause the most returns",

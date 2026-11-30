@@ -25,11 +25,5 @@
         "price": 2499
       }
     ]
-  },
-  "stats": {
-    "savedThisWeek": 47,
-    "eligibleThisWeek": 336,
-    "usableReasonNow": 0.91,
-    "usableReasonBefore": 0.45
   }
 }

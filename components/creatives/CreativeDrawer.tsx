@@ -37,9 +37,9 @@ function Line({ label, value, strong }: { label: string; value: string; strong?:
 }
 
 const QC = [
-  { key: "A", label: "A, unused", cls: "bg-good" },
-  { key: "B", label: "B, repack and resell", cls: "bg-warn" },
-  { key: "C", label: "C, sold as seconds", cls: "bg-bad" },
+  { key: "A", label: "A, unused", cls: "bg-good-fill" },
+  { key: "B", label: "B, repack and resell", cls: "bg-warn-fill" },
+  { key: "C", label: "C, sold as seconds", cls: "bg-bad-fill" },
 ] as const;
 
 export function CreativeDrawer({
@@ -108,7 +108,7 @@ export function CreativeDrawer({
                     {tickets.map((t) => (
                       <li key={t.id} className="rounded-lg border border-border p-3 text-sm">
                         <p className="text-foreground">&ldquo;{t.quote}&rdquo;</p>
-                        <p className="mt-1 text-xs text-muted-foreground">
+                        <p className="mt-1 text-sm text-muted-foreground">
                           Order {t.orderId} · {REASON_LABEL[t.reason]}
                         </p>
                       </li>
@@ -131,7 +131,7 @@ export function CreativeDrawer({
                     </li>
                   ))}
                 </ul>
-                <p className="mt-1 text-xs text-muted-foreground">
+                <p className="mt-1 text-sm text-muted-foreground">
                   Uses the <Term term="QC grade">QC grade</Term> from the warehouse.
                 </p>
               </Section>

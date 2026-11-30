@@ -53,7 +53,7 @@ export function BeforeAfterBar({
           ) : null}
         </div>
         {target !== undefined ? (
-          <p className="mt-1.5 text-xs text-muted-foreground">The vertical line marks the target, {formatValue(format, target)}.</p>
+          <p className="mt-1.5 text-sm text-muted-foreground">The vertical line marks the target, {formatValue(format, target)}.</p>
         ) : null}
       </div>
     );
@@ -79,7 +79,7 @@ export function BeforeAfterBar({
         ))}
       </div>
       {target !== undefined ? (
-        <p className="mt-1.5 text-xs text-muted-foreground">The vertical line marks the target, {formatValue(format, target)}.</p>
+        <p className="mt-1.5 text-sm text-muted-foreground">The vertical line marks the target, {formatValue(format, target)}.</p>
       ) : null}
     </div>
   );

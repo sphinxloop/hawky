@@ -24,7 +24,7 @@ export function BarList({ rows, max = 1 }: { rows: BarRow[]; max?: number }) {
             />
           </div>
           <span className="text-right text-sm font-medium tabular-nums text-foreground">{r.valueLabel}</span>
-          {r.note ? <span className="col-span-3 mt-0.5 text-xs text-muted-foreground">{r.note}</span> : null}
+          {r.note ? <span className="col-span-3 mt-0.5 text-sm text-muted-foreground">{r.note}</span> : null}
         </li>
       ))}
     </ul>

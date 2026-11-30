@@ -31,7 +31,7 @@ export function DataCapturedPanel({ orderId, items, reason, outcome, source, con
   ];
   return (
     <div className="space-y-4">
-      <section aria-label="Data captured" aria-live="polite" className="rounded-xl border border-border bg-card p-5">
+      <section aria-label="Data captured" aria-live="polite" className="rounded-2xl border border-border/60 bg-card shadow-sm p-5">
         <h2 className="text-base font-semibold text-foreground">Data captured for this return</h2>
         <p className="mt-1 text-sm text-muted-foreground">Every step writes a field the team can use. It updates as the customer moves through the phone.</p>
         <dl className="mt-4 divide-y divide-border text-sm">
@@ -65,7 +65,7 @@ export function DataCapturedPanel({ orderId, items, reason, outcome, source, con
         </p>
       </section>
 
-      <section aria-label="Session log" className="rounded-xl border border-border bg-card p-5">
+      <section aria-label="Session log" className="rounded-2xl border border-border/60 bg-card shadow-sm p-5">
         <h2 className="text-base font-semibold text-foreground">This session</h2>
         {log.length === 0 ? (
           <p className="mt-2 text-sm text-muted-foreground">Finish a return in the phone and it is logged here. Demo only, the weekly numbers below do not change.</p>

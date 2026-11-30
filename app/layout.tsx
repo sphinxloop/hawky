@@ -4,7 +4,7 @@ import { SampleDataBanner } from "@/components/layout/SampleDataBanner";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { TourProvider } from "@/components/tour/TourProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { overview, rtoShareOfWebsiteOrders } from "@/lib/data";
+import { flow, overview } from "@/lib/data";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -29,9 +29,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <TooltipProvider>
           <TourProvider
             stats={{
-              returnRate: overview.kpis.websiteReturnRate,
-              rto: rtoShareOfWebsiteOrders,
-              gradeA: overview.kpis.gradeAShare,
+              returnRate: flow.today.returnRate,
+              rto: flow.today.rtoRate,
+              targetRate: flow.target.returnRate,
+              targetLine: overview.kpis.returnTarget,
             }}
           />
           <div className="flex min-h-screen flex-col md:flex-row">

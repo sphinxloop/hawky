@@ -16,7 +16,7 @@ export function FormulaPopover() {
       <PopoverContent align="end" className="w-[26rem] max-w-[90vw] gap-3 p-4 text-sm leading-relaxed">
         <div>
           <p className="font-medium">ROAS after returns</p>
-          <p className="mt-1 rounded-md bg-muted p-2 font-mono text-xs leading-relaxed">
+          <p className="mt-1 rounded-md bg-muted p-2 font-mono text-sm leading-relaxed">
             (gross revenue x (1 - return rate) - returned orders x ₹{RETURN_HANDLING_COST} - returned units x {pct(SECONDS_SHARE, 0)} x{" "}
             {pct(SECONDS_LOSS_OF_AOV, 0)} x average order value) / ad spend
           </p>
@@ -39,7 +39,7 @@ export function FormulaPopover() {
             </li>
           </ul>
         </div>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Revenue-based, not contribution margin. Orders traced by code, link or survey are a subset of all orders.
         </p>
       </PopoverContent>

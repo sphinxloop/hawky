@@ -32,7 +32,7 @@ export function PhoneFrame({
         </button>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-foreground">{title}</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Step {stepNumber} of {stepCount}
           </p>
         </div>

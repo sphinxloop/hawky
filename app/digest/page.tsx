@@ -4,11 +4,11 @@ import { ActionBadge } from "@/components/shared/ActionBadge";
 import { InsightCallout } from "@/components/shared/InsightCallout";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Term } from "@/components/shared/Term";
-import { creativesWithMetrics, digestData, tickets } from "@/lib/data";
+import { creativesWithMetrics, digestData, tickets, weekly } from "@/lib/data";
 import { buildDigest, digestToText } from "@/lib/digest";
 
 export default function DigestPage() {
-  const digest = buildDigest(digestData, creativesWithMetrics, tickets);
+  const digest = buildDigest(digestData, weekly, creativesWithMetrics, tickets);
   const text = digestToText(digest);
   const better = digest.headlines.filter((h) => h.better).length;
   const [rate] = digest.headlines;
@@ -22,13 +22,13 @@ export default function DigestPage() {
 
       <InsightCallout>
         One page, one set of numbers. {better} of {digest.headlines.length} headline numbers improved on last week, and the website return rate is {rate.value} against{" "}
-        {rate.previous}. Each driver below carries a customer quote, and each action has an owner.
+        {rate.previous}. The rate is returned orders out of all website orders; saved exchanges are not counted as returns. Each driver below carries a customer quote, and each action has an owner.
       </InsightCallout>
 
-      <article className="max-w-[760px] rounded-xl border border-border bg-card" aria-label="Monday digest">
+      <article className="max-w-[760px] rounded-2xl border border-border/60 bg-card shadow-sm" aria-label="Monday digest">
         <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-6 py-4">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Monday digest</p>
+            <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">Monday digest</p>
             <h2 className="mt-1 text-lg font-semibold text-foreground">Breltz returns: {digest.weekLabel}</h2>
           </div>
           <CopyDigestButton text={text} />
@@ -43,11 +43,11 @@ export default function DigestPage() {
               const Trend = (lowerIsGood ? h.better : !h.better) ? TrendingDown : TrendingUp;
               return (
                 <div key={h.label} className="rounded-lg border border-border p-3">
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     {h.label === "ROAS after returns" ? <Term term="ROAS after returns">{h.label}</Term> : h.label}
                   </p>
                   <p className="mt-1 text-2xl font-semibold tabular-nums text-foreground">{h.value}</p>
-                  <p className={`mt-1 inline-flex items-center gap-1 text-xs font-medium ${h.better ? "text-good" : "text-bad"}`}>
+                  <p className={`mt-1 inline-flex items-center gap-1 text-sm font-medium ${h.better ? "text-good" : "text-bad"}`}>
                     <Trend className="size-3.5" aria-hidden="true" />
                     {h.better ? "Better" : "Worse"}, was {h.previous}
                   </p>
@@ -62,13 +62,13 @@ export default function DigestPage() {
           <ol className="mt-3 space-y-4">
             {digest.drivers.map((d, i) => (
               <li key={d.label} className="flex gap-3">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold tabular-nums text-foreground">{i + 1}</span>
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold tabular-nums text-foreground">{i + 1}</span>
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-foreground">
-                    {d.label} <span className="font-normal text-muted-foreground">· {d.returns} returns · {d.source}</span>
+                    {d.label} <span className="font-normal text-muted-foreground">· {d.requests} return requests · {d.source}</span>
                   </p>
                   <blockquote className="mt-1 border-l-2 border-border pl-3 text-sm text-muted-foreground">
-                    &ldquo;{d.quote}&rdquo; <span className="text-xs">Order {d.orderId}</span>
+                    &ldquo;{d.quote}&rdquo; <span className="text-sm">Order {d.orderId}</span>
                   </blockquote>
                 </div>
               </li>

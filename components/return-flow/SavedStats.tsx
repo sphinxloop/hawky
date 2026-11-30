@@ -15,7 +15,7 @@ export function SavedStats({ saved, eligible, usableNow, usableBefore }: { saved
         }
         sub={`${pct(saved / eligible, 0)} of eligible returns stayed with the customer. Sample week. Returns finished in the phone above are a demo and do not change this.`}
       />
-      <div className="rounded-xl border border-border bg-card p-4">
+      <div className="rounded-2xl border border-border/60 bg-card shadow-sm p-4">
         <BeforeAfterBar
           label="Returns with a usable reason"
           beforeLabel="Before"

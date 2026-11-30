@@ -1,9 +1,7 @@
 {
   "kpis": {
-    "websiteReturnRate": 0.216,
     "returnTarget": 0.12,
     "codShare": 0.35,
-    "rtoRateOfCod": 0.175,
     "margin": 0.09,
     "marginTarget": 0.18,
     "gradeAShare": 0.78,
@@ -127,46 +125,6 @@
       "channel": "Amazon",
       "rate": 0.135,
       "note": "2,400 reviews, customer photos and a size image with a person"
-    }
-  ],
-  "reasons": {
-    "laptop_fit": 0.26,
-    "smaller": 0.24,
-    "colour": 0.21,
-    "bracketing": 0.14,
-    "damaged": 0.06,
-    "other": 0.09
-  },
-  "skus": [
-    {
-      "sku": "Commuter 28L Dusty Rose",
-      "orders": 540,
-      "returned": 221
-    },
-    {
-      "sku": "Commuter 28L Sage Green",
-      "orders": 620,
-      "returned": 236
-    },
-    {
-      "sku": "Commuter 28L Black",
-      "orders": 2450,
-      "returned": 712
-    },
-    {
-      "sku": "Voyager 40L",
-      "orders": 1050,
-      "returned": 221
-    },
-    {
-      "sku": "Other bags",
-      "orders": 2357,
-      "returned": 300
-    },
-    {
-      "sku": "School bags",
-      "orders": 900,
-      "returned": 20
     }
   ],
   "customers": {

@@ -22,14 +22,14 @@ interface Props {
 function RankChange({ change }: { change: number }) {
   if (change === 0)
     return (
-      <span className="inline-flex items-center gap-0.5 text-xs text-muted-foreground" role="img" aria-label="No change in rank">
+      <span className="inline-flex items-center gap-0.5 text-sm text-muted-foreground" role="img" aria-label="No change in rank">
         <Minus className="size-3" aria-hidden="true" />0
       </span>
     );
   const Icon = change > 0 ? ArrowUp : ArrowDown;
   return (
     <span
-      className="inline-flex items-center gap-0.5 text-xs text-muted-foreground"
+      className="inline-flex items-center gap-0.5 text-sm text-muted-foreground"
       role="img"
       aria-label={`${change > 0 ? "Up" : "Down"} ${Math.abs(change)} places`}
     >
@@ -72,7 +72,7 @@ function View({ creatives, tickets, sort, onSort }: Props & { sort: RoasSort; on
         <FormulaPopover />
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-border bg-card">
+      <div className="overflow-x-auto rounded-2xl border border-border/60 bg-card shadow-sm">
         <Table className="min-w-[960px] text-sm">
           <TableHeader>
             <TableRow>
@@ -119,7 +119,7 @@ function View({ creatives, tickets, sort, onSort }: Props & { sort: RoasSort; on
                     >
                       {c.name}
                     </button>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       {c.format} · {c.product} · {c.colour}
                     </p>
                   </TableCell>
@@ -150,7 +150,7 @@ function View({ creatives, tickets, sort, onSort }: Props & { sort: RoasSort; on
           </TableBody>
         </Table>
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">
+      <p className="mt-2 text-sm text-muted-foreground">
         Light bar is the ROAS Meta reports, dark bar is ROAS after returns. Select a row for the full breakdown. Revenue-based, not contribution margin.
       </p>
 
