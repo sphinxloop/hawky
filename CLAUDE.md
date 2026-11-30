@@ -27,4 +27,5 @@ One line per task: task | subagent | status
 - UI fixes from review | builder | done
 - Second review: 2 blocking rule-engine items, fixed | architect + main | done
 - Third review | architect | approved
-- Deploy and logged-out check | main | pending
+- Deploy and logged-out check | main | done
+- Live Gemini test (needs the API key) | main | pending
