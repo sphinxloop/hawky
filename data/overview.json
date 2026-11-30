@@ -1,0 +1,182 @@
+{
+  "kpis": {
+    "websiteReturnRate": 0.216,
+    "returnTarget": 0.12,
+    "codShare": 0.35,
+    "rtoRateOfCod": 0.175,
+    "margin": 0.09,
+    "marginTarget": 0.18,
+    "gradeAShare": 0.78,
+    "transitUnits": 300,
+    "freeReturnsConversionLift": 0.18
+  },
+  "monthly": [
+    {
+      "id": "m0",
+      "month": "Oct",
+      "priorYear": true,
+      "rate": 0.124
+    },
+    {
+      "id": "m1",
+      "month": "Nov",
+      "priorYear": true,
+      "rate": 0.139
+    },
+    {
+      "id": "m2",
+      "month": "Dec",
+      "priorYear": true,
+      "rate": 0.144
+    },
+    {
+      "id": "m3",
+      "month": "Jan",
+      "priorYear": false,
+      "rate": 0.148
+    },
+    {
+      "id": "m4",
+      "month": "Feb",
+      "priorYear": false,
+      "rate": 0.154
+    },
+    {
+      "id": "m5",
+      "month": "Mar",
+      "priorYear": false,
+      "rate": 0.172
+    },
+    {
+      "id": "m6",
+      "month": "Apr",
+      "priorYear": false,
+      "rate": 0.201
+    },
+    {
+      "id": "m7",
+      "month": "May",
+      "priorYear": false,
+      "rate": 0.213
+    },
+    {
+      "id": "m8",
+      "month": "Jun",
+      "priorYear": false,
+      "rate": 0.219
+    },
+    {
+      "id": "m9",
+      "month": "Jul",
+      "priorYear": false,
+      "rate": 0.22
+    },
+    {
+      "id": "m10",
+      "month": "Aug",
+      "priorYear": false,
+      "rate": 0.217
+    },
+    {
+      "id": "m11",
+      "month": "Sep",
+      "priorYear": false,
+      "rate": 0.214
+    },
+    {
+      "id": "m12",
+      "month": "Oct",
+      "priorYear": false,
+      "rate": 0.216
+    }
+  ],
+  "events": [
+    {
+      "monthId": "m0",
+      "label": "Free returns introduced",
+      "short": "Oct/Nov (prior year)"
+    },
+    {
+      "monthId": "m4",
+      "label": "Commuter 28L v2 launch",
+      "short": "Feb"
+    },
+    {
+      "monthId": "m5",
+      "label": "Agency changes overlay to '16-inch'",
+      "short": "Mar"
+    },
+    {
+      "monthId": "m6",
+      "label": "Commuter ads scaled hard",
+      "short": "Apr"
+    }
+  ],
+  "channels": [
+    {
+      "channel": "Myntra",
+      "rate": 0.31,
+      "note": "Still lists the old Commuter 30 (zip-in sleeve, 30 litres)"
+    },
+    {
+      "channel": "Website",
+      "rate": 0.216,
+      "note": "Paid ads and influencer reels set the expectation"
+    },
+    {
+      "channel": "Amazon",
+      "rate": 0.135,
+      "note": "2,400 reviews, customer photos and a size image with a person"
+    }
+  ],
+  "reasons": {
+    "laptop_fit": 0.26,
+    "smaller": 0.24,
+    "colour": 0.21,
+    "bracketing": 0.14,
+    "damaged": 0.06,
+    "other": 0.09
+  },
+  "skus": [
+    {
+      "sku": "Commuter 28L Dusty Rose",
+      "orders": 540,
+      "returned": 221
+    },
+    {
+      "sku": "Commuter 28L Sage Green",
+      "orders": 620,
+      "returned": 236
+    },
+    {
+      "sku": "Commuter 28L Black",
+      "orders": 2450,
+      "returned": 712
+    },
+    {
+      "sku": "Voyager 40L",
+      "orders": 1050,
+      "returned": 221
+    },
+    {
+      "sku": "Other bags",
+      "orders": 2357,
+      "returned": 300
+    },
+    {
+      "sku": "School bags",
+      "orders": 900,
+      "returned": 20
+    }
+  ],
+  "customers": {
+    "firstTime": {
+      "rate": 0.26,
+      "orderShare": 0.74
+    },
+    "repeat": {
+      "rate": 0.09,
+      "orderShare": 0.26
+    }
+  }
+}

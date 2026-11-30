@@ -1,0 +1,35 @@
+[
+  {
+    "id": "commuter-28l",
+    "name": "Commuter 28L",
+    "capacityL": 28,
+    "maxLaptopIn": 15.6,
+    "dimensionsCm": {
+      "h": 48,
+      "w": 32,
+      "d": 18
+    },
+    "compartment": "Built-in padded compartment at the rear",
+    "zipInSleeve": false,
+    "colours": [
+      {
+        "id": "black",
+        "name": "Black",
+        "hex": "#26272b",
+        "trueDescription": "Matte black"
+      },
+      {
+        "id": "sage",
+        "name": "Sage Green",
+        "hex": "#8b9488",
+        "trueDescription": "Greyish green"
+      },
+      {
+        "id": "rose",
+        "name": "Dusty Rose",
+        "hex": "#a98a82",
+        "trueDescription": "Muted brownish pink"
+      }
+    ]
+  }
+]

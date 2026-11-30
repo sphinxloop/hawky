@@ -1,0 +1,306 @@
+[
+  {
+    "id": "riya",
+    "name": "Riya UGC: What's in my bag",
+    "format": "UGC video",
+    "product": "Commuter 28L",
+    "colour": "Black",
+    "spend": 460000,
+    "orders": 902,
+    "grossRevenue": 2254098,
+    "returnedOrders": 379,
+    "returnedUnits": 379,
+    "reasonMix": {
+      "laptop_fit": 0.4,
+      "smaller": 0.36,
+      "colour": 0.02,
+      "bracketing": 0.1,
+      "damaged": 0.04,
+      "other": 0.08
+    },
+    "qcSplit": {
+      "A": 0.79,
+      "B": 0.09,
+      "C": 0.12
+    },
+    "attribution": {
+      "method": "code",
+      "key": "RIYA15"
+    },
+    "ticketIds": [
+      "riya-1",
+      "riya-2",
+      "riya-3",
+      "riya-4"
+    ],
+    "sourceType": "influencer_reel",
+    "claimText": "Okay so what's in my bag! This is my Commuter 28L from Breltz and honestly it fits everything. My laptop goes in, then my lunch box, my jacket, my water bottle, and look, there's still so much room. It's huge inside. I'm obsessed. Use RIYA15 for 15% off.",
+    "note": "A petite creator with a ~13-inch laptop makes the bag look roomier than it is."
+  },
+  {
+    "id": "carousel16",
+    "name": "Agency carousel: Fits up to 16-inch laptops",
+    "format": "Carousel",
+    "product": "Commuter 28L",
+    "colour": "Black",
+    "spend": 340000,
+    "orders": 599,
+    "grossRevenue": 1496901,
+    "returnedOrders": 222,
+    "returnedUnits": 222,
+    "reasonMix": {
+      "laptop_fit": 0.64,
+      "smaller": 0.14,
+      "colour": 0.02,
+      "bracketing": 0.08,
+      "damaged": 0.05,
+      "other": 0.07
+    },
+    "qcSplit": {
+      "A": 0.8,
+      "B": 0.08,
+      "C": 0.12
+    },
+    "attribution": {
+      "method": "utm",
+      "key": "utm_content=agency_16in"
+    },
+    "ticketIds": [
+      "carousel16-1",
+      "carousel16-2",
+      "carousel16-3",
+      "carousel16-4"
+    ],
+    "sourceType": "meta_ad",
+    "claimText": "Built for the Bengaluru commute. Fits up to 16-inch laptops. 28L of organised space with a built-in padded compartment. Free returns. Shop the Commuter 28L.",
+    "note": "Overlay copy changed to 16-inch in March. The spec is 15.6 inches."
+  },
+  {
+    "id": "ananya",
+    "name": "Ananya Dusty Rose sunset reel",
+    "format": "Partnership ad",
+    "product": "Commuter 28L",
+    "colour": "Dusty Rose",
+    "spend": 220000,
+    "orders": 361,
+    "grossRevenue": 902139,
+    "returnedOrders": 159,
+    "returnedUnits": 159,
+    "reasonMix": {
+      "laptop_fit": 0.04,
+      "smaller": 0.1,
+      "colour": 0.6,
+      "bracketing": 0.16,
+      "damaged": 0.03,
+      "other": 0.07
+    },
+    "qcSplit": {
+      "A": 0.77,
+      "B": 0.11,
+      "C": 0.12
+    },
+    "attribution": {
+      "method": "code",
+      "key": "ANANYA15"
+    },
+    "ticketIds": [
+      "ananya-1",
+      "ananya-2",
+      "ananya-3",
+      "ananya-4"
+    ],
+    "sourceType": "influencer_reel",
+    "claimText": "Golden hour with my Commuter 28L in Dusty Rose. Shot at sunset with my favourite warm filter and the peachy pink glow is unreal. The prettiest pink bag I own. Use ANANYA15.",
+    "note": "A warm sunset filter shows a brighter pink than the muted brownish pink customers receive."
+  },
+  {
+    "id": "sage",
+    "name": "Sage Green creator reel",
+    "format": "Creator reel",
+    "product": "Commuter 28L",
+    "colour": "Sage Green",
+    "spend": 190000,
+    "orders": 289,
+    "grossRevenue": 722211,
+    "returnedOrders": 104,
+    "returnedUnits": 104,
+    "reasonMix": {
+      "laptop_fit": 0.05,
+      "smaller": 0.12,
+      "colour": 0.56,
+      "bracketing": 0.17,
+      "damaged": 0.04,
+      "other": 0.06
+    },
+    "qcSplit": {
+      "A": 0.78,
+      "B": 0.1,
+      "C": 0.12
+    },
+    "attribution": {
+      "method": "utm",
+      "key": "utm_content=sage_reel"
+    },
+    "ticketIds": [
+      "sage-1",
+      "sage-2",
+      "sage-3",
+      "sage-4"
+    ],
+    "sourceType": "influencer_reel",
+    "claimText": "My Sage Green Commuter 28L on a slow Sunday. Warm tones, cosy cafe light, the softest green. Goes with literally every outfit.",
+    "note": "Warm cafe light hides how grey the green is."
+  },
+  {
+    "id": "voyager",
+    "name": "Voyager 40L UGC",
+    "format": "UGC video",
+    "product": "Voyager 40L",
+    "colour": "Black",
+    "spend": 170000,
+    "orders": 170,
+    "grossRevenue": 560830,
+    "returnedOrders": 41,
+    "returnedUnits": 41,
+    "reasonMix": {
+      "laptop_fit": 0.05,
+      "smaller": 0.08,
+      "colour": 0.06,
+      "bracketing": 0.15,
+      "damaged": 0.12,
+      "other": 0.54
+    },
+    "qcSplit": {
+      "A": 0.74,
+      "B": 0.14,
+      "C": 0.12
+    },
+    "attribution": {
+      "method": "utm",
+      "key": "utm_content=voyager_ugc"
+    },
+    "ticketIds": [
+      "voyager-1",
+      "voyager-2",
+      "voyager-3",
+      "voyager-4"
+    ],
+    "sourceType": "influencer_reel",
+    "claimText": "Three days in Coorg with just the Voyager 40L. Clothes, shoes, toiletries, all in one bag.",
+    "note": "Travellers keep it. Commuters who bought it say it is too bulky for daily use, which is an audience problem rather than a claim problem."
+  },
+  {
+    "id": "studio",
+    "name": "Studio catalogue ad",
+    "format": "Catalogue image",
+    "product": "Commuter 28L",
+    "colour": "Black",
+    "spend": 140000,
+    "orders": 174,
+    "grossRevenue": 434826,
+    "returnedOrders": 16,
+    "returnedUnits": 16,
+    "reasonMix": {
+      "laptop_fit": 0.22,
+      "smaller": 0.2,
+      "colour": 0.08,
+      "bracketing": 0.24,
+      "damaged": 0.12,
+      "other": 0.14
+    },
+    "qcSplit": {
+      "A": 0.75,
+      "B": 0.13,
+      "C": 0.12
+    },
+    "attribution": {
+      "method": "utm",
+      "key": "utm_content=catalogue_black"
+    },
+    "ticketIds": [
+      "studio-1",
+      "studio-2",
+      "studio-3",
+      "studio-4"
+    ],
+    "sourceType": "meta_ad",
+    "claimText": "Commuter 28L in Black. Fits laptops up to 15.6 inches. 28 litres. Built-in padded laptop compartment.",
+    "note": "The plain product ad. It says what the bag is, so buyers keep it."
+  },
+  {
+    "id": "comparison",
+    "name": "True-scale comparison video",
+    "format": "Comparison video",
+    "product": "Commuter 28L",
+    "colour": "Black",
+    "spend": 110000,
+    "orders": 128,
+    "grossRevenue": 319872,
+    "returnedOrders": 12,
+    "returnedUnits": 12,
+    "reasonMix": {
+      "laptop_fit": 0.14,
+      "smaller": 0.14,
+      "colour": 0.1,
+      "bracketing": 0.3,
+      "damaged": 0.14,
+      "other": 0.18
+    },
+    "qcSplit": {
+      "A": 0.76,
+      "B": 0.12,
+      "C": 0.12
+    },
+    "attribution": {
+      "method": "utm",
+      "key": "utm_content=true_scale"
+    },
+    "ticketIds": [
+      "comparison-1",
+      "comparison-2",
+      "comparison-3",
+      "comparison-4"
+    ],
+    "sourceType": "meta_ad",
+    "claimText": "The Commuter 28L on a 5'4\" person and a 5'10\" person. It takes a 15.6-inch laptop, a lunch box and a light layer. If you carry more, look at the Voyager 40L.",
+    "note": "Shows the bag at true scale on two people and says who should buy the bigger one."
+  },
+  {
+    "id": "reviews",
+    "name": "Customer reviews compilation",
+    "format": "Review compilation",
+    "product": "Commuter 28L",
+    "colour": "All colours",
+    "spend": 90000,
+    "orders": 108,
+    "grossRevenue": 269892,
+    "returnedOrders": 9,
+    "returnedUnits": 9,
+    "reasonMix": {
+      "laptop_fit": 0.12,
+      "smaller": 0.16,
+      "colour": 0.1,
+      "bracketing": 0.32,
+      "damaged": 0.14,
+      "other": 0.16
+    },
+    "qcSplit": {
+      "A": 0.76,
+      "B": 0.12,
+      "C": 0.12
+    },
+    "attribution": {
+      "method": "survey",
+      "key": "Post-purchase survey"
+    },
+    "ticketIds": [
+      "reviews-1",
+      "reviews-2",
+      "reviews-3",
+      "reviews-4"
+    ],
+    "sourceType": "meta_ad",
+    "claimText": "Real buyers, real laptops. Customers show the Commuter 28L with their own 14-inch and 15.6-inch laptops, in all three colours, filmed in daylight.",
+    "note": "Real buyers, real laptops and true daylight colours set the right expectation."
+  }
+]

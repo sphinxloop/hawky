@@ -1,0 +1,103 @@
+{
+  "join": [
+    {
+      "id": "meta",
+      "system": "Meta ad",
+      "key": "Ad ID, UTM or creator code",
+      "detail": "Spend and purchase events. Never sees refunds today."
+    },
+    {
+      "id": "shopify",
+      "system": "Shopify order",
+      "key": "Order ID",
+      "detail": "Holds the UTM, discount code (RIYA15, ANANYA15) and post-purchase survey answer."
+    },
+    {
+      "id": "unicommerce",
+      "system": "Unicommerce",
+      "key": "Order ID",
+      "detail": "SKU and colour shipped, across every channel."
+    },
+    {
+      "id": "returns",
+      "system": "Returns sheet",
+      "key": "Order ID + SKU",
+      "detail": "Dropdown reason and QC grade, filled in weekly by the warehouse."
+    },
+    {
+      "id": "freshdesk",
+      "system": "Freshdesk ticket",
+      "key": "Order ID or phone",
+      "detail": "The real reason, in the customer's own words."
+    }
+  ],
+  "pilotData": [
+    {
+      "item": "Shopify order export",
+      "fields": "Order ID, SKU, UTM, discount code, survey answer, payment mode",
+      "owner": "Sneha Kulkarni"
+    },
+    {
+      "item": "Weekly returns sheet",
+      "fields": "Order ID, SKU, colour, reason, QC grade",
+      "owner": "Farhan Qureshi"
+    },
+    {
+      "item": "Freshdesk export",
+      "fields": "Order ID or phone, ticket text, date",
+      "owner": "Pooja Iyer"
+    },
+    {
+      "item": "Meta read access",
+      "fields": "Ad-level spend, purchases and creative preview",
+      "owner": "Sneha Kulkarni"
+    },
+    {
+      "item": "Creator code list",
+      "fields": "Creator, code, reel link, go-live date",
+      "owner": "Sneha Kulkarni"
+    }
+  ],
+  "quickWins": [
+    {
+      "id": "myntra",
+      "text": "Fix the Myntra listing",
+      "why": "It still shows the old Commuter 30.",
+      "owner": "Sneha Kulkarni"
+    },
+    {
+      "id": "16in",
+      "text": "Change \"16-inch\" to 15.6\"",
+      "why": "The carousel contradicts the spec.",
+      "owner": "Sneha Kulkarni"
+    },
+    {
+      "id": "endframe",
+      "text": "Add a true-colour end frame to filtered reels",
+      "why": "Sage Green and Dusty Rose return most.",
+      "owner": "Sneha Kulkarni"
+    },
+    {
+      "id": "capi",
+      "text": "Send refund events to Meta CAPI",
+      "why": "Meta only sees purchases, so it scales the ads that get returned.",
+      "owner": "Sneha Kulkarni"
+    },
+    {
+      "id": "freereturns",
+      "text": "Compare return rates before and after free returns",
+      "why": "Conversion rose 18%, and so did ordering two to keep one.",
+      "owner": "Farhan Qureshi"
+    }
+  ],
+  "team": [
+    {
+      "name": "Karan Bhatia",
+      "role": "Solutions Lead, Hawky"
+    },
+    {
+      "name": "Meera Nair",
+      "role": "Forward Deployed Engineer, Hawky"
+    }
+  ]
+}

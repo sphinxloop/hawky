@@ -1,0 +1,67 @@
+{
+  "weekLabel": "Pilot week 2 (sample)",
+  "returnRate": 0.209,
+  "returnRateLastWeek": 0.214,
+  "roasAfterReturnsLastWeek": 2.41,
+  "returnsSaved": 47,
+  "returnsSavedLastWeek": 41,
+  "drivers": [
+    {
+      "reason": "laptop_fit",
+      "returns": 101,
+      "ticketId": "carousel16-1",
+      "source": "16-inch carousel and Riya UGC"
+    },
+    {
+      "reason": "smaller",
+      "returns": 93,
+      "ticketId": "riya-2",
+      "source": "Riya UGC"
+    },
+    {
+      "reason": "colour",
+      "returns": 81,
+      "ticketId": "ananya-1",
+      "source": "Ananya and Sage Green reels"
+    }
+  ],
+  "alerts": [
+    {
+      "level": "bad",
+      "title": "Myntra still shows the old Commuter 30",
+      "detail": "Zip-in sleeve and 30 litres are both wrong for the Commuter 28L. Myntra returns are at 31%."
+    },
+    {
+      "level": "bad",
+      "title": "Agency carousel still says 16-inch",
+      "detail": "The spec is 15.6 inches. The copy changed in March."
+    },
+    {
+      "level": "warn",
+      "title": "Two reels run with warm filters",
+      "detail": "Dusty Rose and Sage Green look brighter than in daylight."
+    }
+  ],
+  "owners": [
+    {
+      "name": "Aditya Menon",
+      "role": "Co-founder & CEO",
+      "line": "Decide whether ROAS after returns becomes the number the Monday meeting runs on."
+    },
+    {
+      "name": "Sneha Kulkarni",
+      "role": "Head of Growth & Performance Marketing",
+      "line": "Change 16-inch to 15.6-inch on the carousel, and get the agency to replace the Myntra listing."
+    },
+    {
+      "name": "Farhan Qureshi",
+      "role": "Head of Operations & Supply Chain",
+      "line": "Add the order ID and QC grade to every row of the weekly returns sheet, and share the Myntra report."
+    },
+    {
+      "name": "Pooja Iyer",
+      "role": "Customer Experience Lead",
+      "line": "Replace \"Didn't like the product\" with the six structured reasons on WhatsApp and Freshdesk."
+    }
+  ]
+}

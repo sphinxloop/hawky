@@ -1,0 +1,226 @@
+[
+  {
+    "id": "riya-1",
+    "orderId": "BRZ-48247",
+    "creativeId": "riya",
+    "reason": "laptop_fit",
+    "quote": "I saw the girl put her laptop and lunch box and everything, mine doesn't fit like that."
+  },
+  {
+    "id": "riya-2",
+    "orderId": "BRZ-48384",
+    "creativeId": "riya",
+    "reason": "smaller",
+    "quote": "It looked bigger in the video."
+  },
+  {
+    "id": "riya-3",
+    "orderId": "BRZ-48521",
+    "creativeId": "riya",
+    "reason": "laptop_fit",
+    "quote": "My laptop is 15.6 and with the charger it will not close. In the reel she had so much space left."
+  },
+  {
+    "id": "riya-4",
+    "orderId": "BRZ-48658",
+    "creativeId": "riya",
+    "reason": "smaller",
+    "quote": "Bag is nice but I thought it was much bigger. Jacket does not go in with my laptop."
+  },
+  {
+    "id": "carousel16-1",
+    "orderId": "BRZ-48795",
+    "creativeId": "carousel16",
+    "reason": "laptop_fit",
+    "quote": "Ad says fits 16 inch. My 16 inch MacBook does not go in the laptop section at all."
+  },
+  {
+    "id": "carousel16-2",
+    "orderId": "BRZ-48932",
+    "creativeId": "carousel16",
+    "reason": "laptop_fit",
+    "quote": "Where is it written 15.6? The ad clearly said up to 16."
+  },
+  {
+    "id": "carousel16-3",
+    "orderId": "BRZ-49069",
+    "creativeId": "carousel16",
+    "reason": "laptop_fit",
+    "quote": "Laptop corner sticks out and the zip is stuck half way."
+  },
+  {
+    "id": "carousel16-4",
+    "orderId": "BRZ-49206",
+    "creativeId": "carousel16",
+    "reason": "smaller",
+    "quote": "Expected more space looking at the pictures in the ad."
+  },
+  {
+    "id": "ananya-1",
+    "orderId": "BRZ-49343",
+    "creativeId": "ananya",
+    "reason": "colour",
+    "quote": "Colour looks more brown in person."
+  },
+  {
+    "id": "ananya-2",
+    "orderId": "BRZ-49480",
+    "creativeId": "ananya",
+    "reason": "colour",
+    "quote": "I ordered the pink from Ananya's reel. This is not that pink."
+  },
+  {
+    "id": "ananya-3",
+    "orderId": "BRZ-49617",
+    "creativeId": "ananya",
+    "reason": "colour",
+    "quote": "It is a good bag but the colour is dull compared to the video."
+  },
+  {
+    "id": "ananya-4",
+    "orderId": "BRZ-49754",
+    "creativeId": "ananya",
+    "reason": "bracketing",
+    "quote": "Took Dusty Rose and Black to compare, returning the rose one."
+  },
+  {
+    "id": "sage-1",
+    "orderId": "BRZ-49891",
+    "creativeId": "sage",
+    "reason": "colour",
+    "quote": "I thought it was green, this looks grey."
+  },
+  {
+    "id": "sage-2",
+    "orderId": "BRZ-50028",
+    "creativeId": "sage",
+    "reason": "colour",
+    "quote": "Colour is different from the video, very dull."
+  },
+  {
+    "id": "sage-3",
+    "orderId": "BRZ-50165",
+    "creativeId": "sage",
+    "reason": "bracketing",
+    "quote": "Ordered sage and black, keeping black only."
+  },
+  {
+    "id": "sage-4",
+    "orderId": "BRZ-50302",
+    "creativeId": "sage",
+    "reason": "smaller",
+    "quote": "Smaller than what I saw on the girl in the reel."
+  },
+  {
+    "id": "voyager-1",
+    "orderId": "BRZ-50439",
+    "creativeId": "voyager",
+    "reason": "other",
+    "quote": "Too big for office, I only travel twice a year."
+  },
+  {
+    "id": "voyager-2",
+    "orderId": "BRZ-50576",
+    "creativeId": "voyager",
+    "reason": "other",
+    "quote": "Very bulky on the metro. Good for trips but not for daily use."
+  },
+  {
+    "id": "voyager-3",
+    "orderId": "BRZ-50713",
+    "creativeId": "voyager",
+    "reason": "damaged",
+    "quote": "Side buckle came broken."
+  },
+  {
+    "id": "voyager-4",
+    "orderId": "BRZ-50850",
+    "creativeId": "voyager",
+    "reason": "bracketing",
+    "quote": "Ordered Voyager and Commuter to check, keeping the Commuter."
+  },
+  {
+    "id": "studio-1",
+    "orderId": "BRZ-50987",
+    "creativeId": "studio",
+    "reason": "bracketing",
+    "quote": "Bought two, keeping one."
+  },
+  {
+    "id": "studio-2",
+    "orderId": "BRZ-51124",
+    "creativeId": "studio",
+    "reason": "laptop_fit",
+    "quote": "My gaming laptop is 17 inch, my mistake."
+  },
+  {
+    "id": "studio-3",
+    "orderId": "BRZ-51261",
+    "creativeId": "studio",
+    "reason": "smaller",
+    "quote": "Slightly small for me but exactly as shown."
+  },
+  {
+    "id": "studio-4",
+    "orderId": "BRZ-51398",
+    "creativeId": "studio",
+    "reason": "damaged",
+    "quote": "Zip puller was missing when it arrived."
+  },
+  {
+    "id": "comparison-1",
+    "orderId": "BRZ-51535",
+    "creativeId": "comparison",
+    "reason": "bracketing",
+    "quote": "Ordered two colours to see which I like."
+  },
+  {
+    "id": "comparison-2",
+    "orderId": "BRZ-51672",
+    "creativeId": "comparison",
+    "reason": "other",
+    "quote": "Got the same bag as a gift, so returning mine."
+  },
+  {
+    "id": "comparison-3",
+    "orderId": "BRZ-51809",
+    "creativeId": "comparison",
+    "reason": "laptop_fit",
+    "quote": "15.6 fits but it is tight with my thick case on."
+  },
+  {
+    "id": "comparison-4",
+    "orderId": "BRZ-51946",
+    "creativeId": "comparison",
+    "reason": "damaged",
+    "quote": "Small stitching issue on the strap."
+  },
+  {
+    "id": "reviews-1",
+    "orderId": "BRZ-52083",
+    "creativeId": "reviews",
+    "reason": "bracketing",
+    "quote": "Ordered sage and black, kept sage."
+  },
+  {
+    "id": "reviews-2",
+    "orderId": "BRZ-52220",
+    "creativeId": "reviews",
+    "reason": "other",
+    "quote": "Changed my mind, the bag itself is fine."
+  },
+  {
+    "id": "reviews-3",
+    "orderId": "BRZ-52357",
+    "creativeId": "reviews",
+    "reason": "smaller",
+    "quote": "Wanted something a bit bigger, will check the Voyager."
+  },
+  {
+    "id": "reviews-4",
+    "orderId": "BRZ-52494",
+    "creativeId": "reviews",
+    "reason": "damaged",
+    "quote": "Scratch on the front panel."
+  }
+]

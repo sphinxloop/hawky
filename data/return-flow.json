@@ -1,0 +1,35 @@
+{
+  "customer": {
+    "name": "Nikhil",
+    "maskedPhone": "98•••••412"
+  },
+  "order": {
+    "id": "BRZ-52417",
+    "placed": "12 Oct",
+    "delivered": "16 Oct",
+    "creativeId": "riya",
+    "discountCode": "RIYA15",
+    "items": [
+      {
+        "id": "black",
+        "name": "Commuter 28L",
+        "colour": "Black",
+        "hex": "#26272b",
+        "price": 2499
+      },
+      {
+        "id": "sage",
+        "name": "Commuter 28L",
+        "colour": "Sage Green",
+        "hex": "#8b9488",
+        "price": 2499
+      }
+    ]
+  },
+  "stats": {
+    "savedThisWeek": 47,
+    "eligibleThisWeek": 336,
+    "usableReasonNow": 0.91,
+    "usableReasonBefore": 0.45
+  }
+}
