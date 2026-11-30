@@ -255,7 +255,7 @@ export function ReturnFlow({ customerName, order, creativeName, confidence, colo
               bagHeightCm={bagHeightCm}
               bagWidthCm={bagWidthCm}
               hex={first?.hex}
-              className="h-[290px] w-auto"
+              className="h-[300px] w-auto"
               label={`Illustration: a 165 cm person wearing the ${bagHeightCm} cm bag, seen from the back, drawn to scale`}
             />
           </Screen>

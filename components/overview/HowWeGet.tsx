@@ -31,7 +31,7 @@ export function HowWeGet({ bridge, today, target, footer }: { bridge: BridgeRow[
           return (
             <li
               key={b.reason}
-              className="grid gap-x-5 gap-y-3 py-5 lg:grid-cols-[150px_minmax(0,1fr)_120px_64px_320px] lg:items-center"
+              className="grid gap-x-5 gap-y-3 py-5 xl:grid-cols-[150px_minmax(0,1fr)_120px_64px_320px] xl:items-center"
             >
               <p className={`text-base font-semibold ${grey ? "text-muted-foreground" : ""}`}>{b.label}</p>
               <div className="space-y-1.5" aria-hidden="true">
@@ -43,7 +43,7 @@ export function HowWeGet({ bridge, today, target, footer }: { bridge: BridgeRow[
               </p>
               <p className={`text-base font-semibold tabular-nums ${grey ? "text-muted-foreground" : "text-saved"}`}>{cutLabel(cutFor(today, target, b.reason))}</p>
               {b.href && b.fix ? (
-                <Link href={b.href} className="inline-flex items-center gap-2 whitespace-nowrap text-base font-medium text-foreground underline-offset-4 hover:underline">
+                <Link href={b.href} className="inline-flex items-center gap-2 xl:whitespace-nowrap text-base font-medium text-foreground underline-offset-4 hover:underline">
                   {b.fix}
                   <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                 </Link>

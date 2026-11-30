@@ -16,6 +16,7 @@ export function useTween(target: number[], ms = 600): number[] {
   useEffect(() => {
     const to = key.split(",").map(Number);
     const from = cur.current;
+    if (to.every((v, i) => v === from[i])) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let start = 0;
     let raf = 0;

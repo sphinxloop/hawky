@@ -28,4 +28,9 @@ One line per task: task | subagent | status
 - Second review: 2 blocking rule-engine items, fixed | architect + main | done
 - Third review | architect | approved
 - Deploy and logged-out check | main | done
-- Live Gemini test (needs the API key) | main | pending
+- Live Gemini test: key valid, blocked by billing (402), rules fallback confirmed | main | waiting on credits
+- V2: Impact removed, flow and weekly data models, palette tokens, tests | main | done
+- V2: Overview redesign | builder | done
+- V2: Digest, Return Flow, Creatives, palette and 14px pass, tour | builder | done
+- V2: README | helper | done
+- V2: review, 2 blocking items, fixed | architect + main | done

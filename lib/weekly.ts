@@ -22,6 +22,7 @@ export function computeWeekly(w: WeeklyInput, today: Flow) {
     ...w,
     eligible: Math.round(w.requests * SAVEABLE.reduce((s, r) => s + share(r), 0)),
     returnRate: (w.requests - w.saved) / w.orders,
+    // The sample keeps orders and requests level across both weeks, so only the saves differ.
     returnRateLastWeek: (w.requests - w.savedLastWeek) / w.orders,
     requestsByReason: Object.fromEntries(REASONS.map((r) => [r, Math.round(w.requests * share(r))])) as Record<Reason, number>,
   };

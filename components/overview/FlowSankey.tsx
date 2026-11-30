@@ -171,8 +171,8 @@ export function FlowSankey({
                 onMouseLeave={() => setActive((a) => (a === key ? null : a))}
                 onFocus={() => setActive(key)}
                 onBlur={() => setActive((a) => (a === key ? null : a))}
-                onClick={() => setActive((a) => (a === key ? null : key))}
-                style={{ cursor: "pointer", outline: "none" }}
+                onClick={() => setActive(key)}
+                className="cursor-pointer outline-none focus-visible:[&>rect]:stroke-foreground"
               >
                 <rect
                   x={x0}

@@ -19,7 +19,11 @@ function Section({ title, lead, children }: { title: string; lead?: string; chil
 export default function OverviewPage() {
   const { kpis, monthly, events, channels } = overview;
   const { today, target } = flow;
-  const rate = (name: string) => channels.find((c) => c.channel === name)?.rate ?? 0;
+  const rate = (name: string) => {
+    const found = channels.find((c) => c.channel === name);
+    if (!found) throw new Error(`No channel called ${name}`);
+    return found.rate;
+  };
 
   // Chart takeaway, computed from the monthly series.
   const priorLast = [...monthly].reverse().find((m) => m.priorYear) ?? monthly[0];
@@ -35,6 +39,7 @@ export default function OverviewPage() {
   // Where to go next.
   const topCreative = creativesWithMetrics.reduce((a, b) => (b.metrics.reportedRoas > a.metrics.reportedRoas ? b : a));
   const claim16 = claimExamples.find((e) => e.id === "carousel16")?.text.match(/(\d+(?:\.\d+)?)-inch/)?.[1];
+  if (!claim16) throw new Error("The 16-inch example no longer states a size");
   const items: NextItem[] = [
     {
       href: "/creatives",

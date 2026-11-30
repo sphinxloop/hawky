@@ -21,7 +21,7 @@ export function Evidence({ monthly, events, target, takeaway, channels, rows }: 
       <button
         type="button"
         aria-expanded={open}
-        aria-controls="overview-evidence"
+        aria-controls={open ? "overview-evidence" : undefined}
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center justify-between gap-4 rounded-2xl bg-card px-8 py-6 text-left text-xl font-semibold shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
       >

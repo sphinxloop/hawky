@@ -10,10 +10,10 @@ export function SavedStats({ saved, eligible, usableNow, usableBefore }: { saved
         label="Returns saved this week"
         value={
           <>
-            <CountUp value={saved} format="num" /> <span className="text-base font-medium text-muted-foreground">of {num(eligible)} eligible</span>
+            <CountUp value={saved} format="num" /> <span className="text-base font-medium text-muted-foreground">of {num(eligible)} eligible return requests</span>
           </>
         }
-        sub={`${pct(saved / eligible, 0)} of eligible returns stayed with the customer. Sample week. Returns finished in the phone above are a demo and do not change this.`}
+        sub={`${pct(saved / eligible, 0)} of eligible return requests stayed with the customer. Sample week. Returns finished in the phone above are a demo and do not change this.`}
       />
       <div className="rounded-2xl border border-border/60 bg-card shadow-sm p-4">
         <BeforeAfterBar
