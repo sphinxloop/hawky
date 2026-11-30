@@ -63,7 +63,7 @@
 }
 
 :root {
-  --background: #f8fafc;
+  --background: #f8faf7;
   --foreground: #0b1f4b;
   --card: oklch(1 0 0);
   --card-foreground: #0b1f4b;
